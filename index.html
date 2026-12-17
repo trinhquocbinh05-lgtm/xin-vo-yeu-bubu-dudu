@@ -486,7 +486,95 @@
       width: fit-content;
     }
     .badge-dream { background: #FFE2EC; color: var(--rose-dark); border: 1px solid #F6ADC0; }
+    .badge-muse { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+    .badge-classa { background: #FFF7ED; color: #C2410C; border: 1px solid #FED7AA; }
     .badge-saver { background: var(--bg-soft-mint); color: var(--mint); border: 1px solid #A7F3D0; }
+
+    /* Real Product Studio Photo Showcase inside Option Cards */
+    .opt-photo-wrap {
+      position: relative;
+      background: #FFFFFF;
+      border: 1.8px solid #F2DCE3;
+      border-radius: 18px;
+      padding: 10px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 18px rgba(255, 240, 245, 0.55);
+    }
+    .opt-photo-wrap img.dap-photo {
+      width: 100%;
+      height: 188px;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.32s cubic-bezier(0.22, 1.2, 0.36, 1);
+    }
+    .opt-card:hover .opt-photo-wrap img.dap-photo {
+      transform: scale(1.05);
+    }
+    .btn-zoom-photo {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid #EBCFC0;
+      color: var(--ink-brown);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(67,40,28,0.1);
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .btn-zoom-photo:hover {
+      transform: scale(1.05);
+      border-color: var(--rose);
+      color: var(--rose-dark);
+    }
+    .th-dap-thumb {
+      width: 54px;
+      height: 44px;
+      object-fit: contain;
+      background: #FFFFFF;
+      border: 1.2px solid #EAD2C2;
+      border-radius: 10px;
+      padding: 2px;
+      display: block;
+      margin-bottom: 5px;
+    }
+    .tag-yes {
+      display: inline-block;
+      background: #ECFDF5;
+      color: #0F766E;
+      border: 1px solid #99F6E4;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .tag-mid {
+      display: inline-block;
+      background: #FFFBEB;
+      color: #B45309;
+      border: 1px solid #FDE68A;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .tag-no {
+      display: inline-block;
+      background: #FFF1F2;
+      color: #BE123C;
+      border: 1px solid #FECDD3;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
     .opt-title {
       font-family: 'Nunito', sans-serif;
       font-size: 23px;
@@ -981,106 +1069,190 @@
       </div>
     </section>
 
-    <!-- SECTION 2: 2 OPTIONS FOR WIFE TO PICK + TECHNICAL REPORT -->
+    <!-- SECTION 2: 4 UPDATED OPTIONS WITH REAL STUDIO PHOTOS + MUSE CROSSFADE MATRIX -->
     <section class="section-card reveal-card">
       <div class="section-head">
         <img class="mini-gif" src="./assets/kiss.gif" alt="Dudu thơm má Bubu" onclick="giggleSticker(this, event)" />
         <div>
-          <h2>2. Hai Phương Án Đệ Trình Nóc Nhà Cân Nhắc Chọn Lựa</h2>
-          <p>Chạm chọn gói nào Bộ Trưởng thấy ưng bụng nhất ạ (Gói nào Dudu cũng đội ơn Vợ yêu!)</p>
+          <h2>2. Bốn Ứng Viên Bé Xinh Tầm ~5 Triệu Đệ Trình Nóc Nhà Chọn Lựa</h2>
+          <p>Đều quanh mốc ~4,5 – 5,75 triệu (chỉ bằng vài ly trà sữa mỗi tháng) — Có ảnh máy thật để Bộ Trưởng ngắm tận mắt!</p>
         </div>
       </div>
 
       <div class="saving-note">
-        💡 <strong>Báo cáo tiết kiệm thông minh:</strong> Trước đó anh có xem cả mẫu <strong>Hidizs AP80 Pro-X</strong> đời cũ (~3,8–4,2 triệu), nhưng phát hiện mẫu cũ <em>không có Wi-Fi, màn hình bé và dùng lỗ cắm 2.5mm đời cũ dễ gãy</em>. Anh đã tự giác <strong>gạch bỏ luôn</strong> để không mua nhầm đồ lỗi thời làm hao hụt ngân sách của Vợ!
+        💡 <strong>Báo cáo lọc máy kỹ càng của Chồng ngoan:</strong> Anh đã tự gạch bỏ mẫu <strong>AP80 Pro-X</strong> đời cũ không có Wi-Fi, đồng thời tìm ra 2 mẫu <strong>FiiO JM21</strong> & <strong>HiBy R4</strong> chạy Android mở thẳng được <strong>Muse Lossless</strong> của chồng kèm hiệu ứng <strong>liền nhạc gối bài 3 giây (Crossfade 3s)</strong> siêu mượt — còn nếu Vợ thích máy tí hon kiểu iPod cổ điển thì có <strong>Shanling Q2</strong> giá ưu đãi mới cũng chỉ tầm <strong>~5 triệu</strong>!
       </div>
 
       <div class="options-grid">
         <!-- OPTION A: SHANLING Q2 -->
         <div class="opt-card selected" id="card-q2" onclick="selectPlan('q2', event)">
-          <span class="ribbon-corner">🌟 Dudu Mơ Ước Nhất</span>
+          <span class="ribbon-corner">🌟 Kiểu iPod Hoài Cổ • 83g</span>
           <div>
-            <span class="opt-badge badge-dream">🥺✨ Phương Án A • Chân Ái Dùng Bền 5–7 Năm</span>
+            <span class="opt-badge badge-dream">🥺✨ Phương Án A • Thuần Nhạc Tách Biệt Điện Thoại</span>
+            <div class="opt-photo-wrap">
+              <img class="dap-photo" src="./assets/dap_shanling_q2.jpg" alt="Máy nghe nhạc Shanling Q2 chính hãng" />
+              <button type="button" class="btn-zoom-photo" onclick="zoomProductPhoto('q2', event)">🔍 Phóng to</button>
+            </div>
             <div class="opt-title">
               <span>Shanling Q2</span>
-              <span>🎧</span>
+              <span>🍊</span>
             </div>
-            <div class="opt-price">~5,0 – 5,65 triệu <small>(Giá mới siêu hời • Chia 5 năm chỉ ~2.800đ/ngày!)</small></div>
+            <div class="opt-price">~5,0 – 5,65 triệu <small>(Chia 5 năm chỉ ~2.800đ/ngày!)</small></div>
             <div class="opt-story">
-              <strong>Lời thì thầm năn nỉ:</strong> Tin vui chấn động Vợ ơi — giá ưu đãi mới cập nhật chỉ tầm <strong>~5 triệu</strong> (ngang ngửa gói B luôn ạ!), nhưng cấu hình gấp đôi, mua 1 lần dùng bền 5–7 năm <strong>tuyệt đối không xin nâng cấp lắt nhắt</strong>. Thiết kế có vòng xoay giống iPod ngày xưa siêu xinh!
+              <strong>Điểm đáng yêu:</strong> Nhỏ gọn nằm trọn lòng bàn tay, có <strong>vòng xoay Click-Wheel giống iPod</strong> ngày xưa siêu xinh. Không chạy Android nên 100% chỉ nghe nhạc, không xao nhãng!
             </div>
             <ul class="spec-pills">
-              <li>✅ <strong>4 chip giải mã âm thanh (Quad-DAC 4× CS43131):</strong> Giọng hát ấm, dày, mượt như ca sĩ hát trước mặt.</li>
-              <li>✅ <strong>Công suất kéo siêu khỏe 425 mW (cổng 4.4mm):</strong> Mạnh gấp <strong>2,2 lần</strong> bản Pro Max, cắm tai nghe nào cũng hay.</li>
-              <li>✅ <strong>Pin trâu 1.850 mAh (nghe 13,5 tiếng) + Wi-Fi 2 băng tần:</strong> Bền bỉ cả chuyến đi xa cùng Vợ.</li>
+              <li>✅ <strong>4 chip DAC (Quad CS43131) + Cổng 4.4mm (425 mW):</strong> Chất âm ấm áp, nền tĩnh sạch tuyệt đối.</li>
+              <li>✅ <strong>Chép trọn 54,5 GB nhạc + lời Karaoke .lrc:</strong> Hỗ trợ thẻ nhớ tới 2TB, có Wi-Fi AirPlay/DLNA & Bluetooth 5.2.</li>
+              <li>ℹ️ <strong>Chuyển bài & Muse:</strong> Hệ điều hành thuần nhạc MTouch OS — phát nối bài <strong>0s (Gapless)</strong>, không cài app Muse hay gối nhạc 3s.</li>
             </ul>
           </div>
-          <div class="select-indicator" id="ind-q2">💖 Đang chọn: Thưởng lớn Shanling Q2 cho chồng ngoan</div>
+          <div class="select-indicator" id="ind-q2">💖 Đang chọn: Bé iPod hoài cổ Shanling Q2</div>
         </div>
 
-        <!-- OPTION B: HIDIZS AP80 PRO MAX -->
-        <div class="opt-card" id="card-promax" onclick="selectPlan('promax', event)">
+        <!-- OPTION B: FIIO JM21 -->
+        <div class="opt-card" id="card-jm21" onclick="selectPlan('jm21', event)">
+          <span class="ribbon-corner" style="background:linear-gradient(135deg,#2563EB,#1D4ED8);">🔥 Nạp Muse + Liền Nhạc 3s</span>
           <div>
-            <span class="opt-badge badge-saver">🧸🌿 Phương Án B • Ngoan Ngoãn Tiết Kiệm Quỹ Nhà</span>
-            <div class="opt-title">
-              <span>Hidizs AP80 Pro Max</span>
-              <span>🎶</span>
+            <span class="opt-badge badge-muse">🎶💎 Phương Án B • Chạy Thẳng Muse & Crossfade 3 Giây</span>
+            <div class="opt-photo-wrap">
+              <img class="dap-photo" src="./assets/dap_fiio_jm21.jpg" alt="Máy nghe nhạc FiiO JM21 chính hãng" />
+              <button type="button" class="btn-zoom-photo" onclick="zoomProductPhoto('jm21', event)">🔍 Phóng to</button>
             </div>
-            <div class="opt-price">~4,5 – 5,8 triệu <small>(Siêu gọn nhẹ & kinh tế)</small></div>
+            <div class="opt-title">
+              <span>FiiO JM21</span>
+              <span>💠</span>
+            </div>
+            <div class="opt-price">~5,4 – 5,5 triệu <small>(Mỏng nhẹ • Công suất khỏe nhất hội)</small></div>
             <div class="opt-story">
-              <strong>Lời thì thầm năn nỉ:</strong> Nếu tháng này Bộ Trưởng muốn giữ quỹ tiết kiệm hơn thì duyệt cho anh bé <strong>AP80 Pro Max</strong> này anh cũng sướng rơn cả tuần rồi ạ! Màn hình cảm ứng to xem lời Karaoke hai vợ chồng hát theo cực thích!
+              <strong>Điểm ăn tiền nhất:</strong> Chạy <strong>Android 13</strong> nên mở thẳng giao diện <strong>Muse Lossless</strong> tâm huyết của chồng qua Wi-Fi & bật được <strong>Liền nhạc gối bài đúng 3,0 giây (Crossfade 3s)</strong> y hệt trên máy tính!
             </div>
             <ul class="spec-pills">
-              <li>✅ <strong>2 chip giải mã (Dual ESS ES9219C) + MSEB:</strong> Âm thanh trong trẻo, chi tiết, chỉnh ấm/sáng cực dễ.</li>
-              <li>✅ <strong>Màn hình cảm ứng lớn 2.95 inch:</strong> Hiện ảnh bìa album & lời bài hát chạy theo nhạc cực rõ nét.</li>
-              <li>✅ <strong>Đầy đủ cổng 4.4mm đời mới + Wi-Fi + Bluetooth 5.1:</strong> Vượt trội toàn diện so với bản AP80 Pro-X cũ.</li>
+              <li>✅ <strong>Chuẩn 100% Muse + Liền nhạc 3 giây:</strong> Chỉnh thanh trượt gối nhạc từng giây (1s–12s) mượt không đứt mạch cảm xúc.</li>
+              <li>✅ <strong>2 chip DAC CS43198 + Công suất khủng 700 mW (4.4mm):</strong> Mạnh nhất trong 4 máy, kéo tai nghe nào cũng căng tràn.</li>
+              <li>✅ <strong>Mỏng 13mm, màn hình 4.7 inch sắc nét:</strong> Phối màu Xanh Bạc thanh lịch, chip Snapdragon 680 vuốt cực mượt.</li>
             </ul>
           </div>
-          <div class="select-indicator" id="ind-promax">Chạm để chọn gói Tiết Kiệm AP80 Pro Max</div>
+          <div class="select-indicator" id="ind-jm21">Chạm để chọn FiiO JM21 (Chuẩn Muse + Liền nhạc 3s)</div>
+        </div>
+
+        <!-- OPTION C: HIBY R4 -->
+        <div class="opt-card" id="card-r4" onclick="selectPlan('r4', event)">
+          <div>
+            <span class="opt-badge badge-classa">⚡🎧 Phương Án C • 4 Chip DAC Class A + Chạy Muse 3s</span>
+            <div class="opt-photo-wrap">
+              <img class="dap-photo" src="./assets/dap_hiby_r4.jpg" alt="Máy nghe nhạc HiBy R4 chính hãng" />
+              <button type="button" class="btn-zoom-photo" onclick="zoomProductPhoto('r4', event)">🔍 Phóng to</button>
+            </div>
+            <div class="opt-title">
+              <span>HiBy R4</span>
+              <span>🟢</span>
+            </div>
+            <div class="opt-price">~5,75 triệu <small>(Mạch Class A cao cấp tại Xuân Vũ)</small></div>
+            <div class="opt-story">
+              <strong>Điểm cá tính:</strong> Thiết kế phong cách Mecha cực ngầu, trang bị hẳn <strong>mạch khuếch đại Class A</strong> thường chỉ có trên máy chục triệu — và cũng <strong>chạy thẳng Muse + Liền nhạc 3 giây</strong>!
+            </div>
+            <ul class="spec-pills">
+              <li>✅ <strong>Android 12 mở thẳng Muse + Liền nhạc 3 giây:</strong> App HiBy Music Android & Poweramp đều có thanh kéo Crossfade chuẩn 3s.</li>
+              <li>✅ <strong>4 chip DAC ES9018C2M + Mạch Class A (525 mW):</strong> Âm thanh cực kỳ giàu nhạc tính, sân khấu rộng mở.</li>
+              <li>✅ <strong>Có sẵn móc đeo dây & đèn LED báo chuẩn nhạc:</strong> Cầm đi du lịch cùng Vợ vừa bền vừa độc đáo.</li>
+            </ul>
+          </div>
+          <div class="select-indicator" id="ind-r4">Chạm để chọn HiBy R4 (4 DAC Class A + Muse 3s)</div>
+        </div>
+
+        <!-- OPTION D: HIDIZS AP80 PRO MAX -->
+        <div class="opt-card" id="card-promax" onclick="selectPlan('promax', event)">
+          <div>
+            <span class="opt-badge badge-saver">🧸🌿 Phương Án D • Mini Bỏ Túi Tiết Kiệm Quỹ Nhà</span>
+            <div class="opt-photo-wrap">
+              <img class="dap-photo" src="./assets/dap_ap80_promax.jpg" alt="Máy nghe nhạc Hidizs AP80 Pro Max chính hãng" />
+              <button type="button" class="btn-zoom-photo" onclick="zoomProductPhoto('promax', event)">🔍 Phóng to</button>
+            </div>
+            <div class="opt-title">
+              <span>Hidizs AP80 Pro Max</span>
+              <span>🌹</span>
+            </div>
+            <div class="opt-price">~4,5 – 5,5 triệu <small>(Siêu tí hon 81g • Núm xoay vàng)</small></div>
+            <div class="opt-story">
+              <strong>Điểm gọn nhẹ:</strong> Nhỏ bằng bao diêm, vỏ cắt kim cương kèm núm xoay mạ vàng xinh xắn. Nếu Vợ muốn giữ mức chi thấp nhất thì bé này vẫn phục vụ tốt kho thẻ nhớ FLAC của anh!
+            </div>
+            <ul class="spec-pills">
+              <li>✅ <strong>2 chip DAC ES9219C + MSEB:</strong> Âm trong trẻo, màn cảm ứng 2.95 inch xem lời bài hát `.lrc` gọn gàng.</li>
+              <li>✅ <strong>Cổng 4.4mm (190 mW) + Wi-Fi + Bluetooth 5.1:</strong> Nâng cấp toàn diện so với bản Pro-X cũ đã loại.</li>
+              <li>ℹ️ <strong>Chuyển bài & Muse:</strong> Hệ HiByOS đóng (không mở trực tiếp app Muse); có nút bật <strong>Crossfade mặc định (~1–2s nhẹ)</strong>.</li>
+            </ul>
+          </div>
+          <div class="select-indicator" id="ind-promax">Chạm để chọn gói Mini AP80 Pro Max</div>
         </div>
       </div>
 
-      <!-- TECHNICAL SUMMARY TABLE -->
+      <!-- TECHNICAL SUMMARY TABLE WITH THUMBNAILS & MUSE / 3S CROSSFADE ROW -->
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>Hạng mục so sánh</th>
-              <th>Shanling Q2 (Gói Mơ Ước 🥺)</th>
-              <th>Hidizs AP80 Pro Max (Gói Tiết Kiệm 🧸)</th>
-              <th>Hidizs AP80 Pro-X (Đã loại ❌)</th>
+              <th>
+                <img class="th-dap-thumb" src="./assets/dap_shanling_q2.jpg" alt="Shanling Q2" />
+                Shanling Q2<br><small style="color:var(--rose-dark);">~5,0 – 5,65 triệu</small>
+              </th>
+              <th>
+                <img class="th-dap-thumb" src="./assets/dap_fiio_jm21.jpg" alt="FiiO JM21" />
+                FiiO JM21<br><small style="color:#1D4ED8;">~5,4 – 5,5 triệu</small>
+              </th>
+              <th>
+                <img class="th-dap-thumb" src="./assets/dap_hiby_r4.jpg" alt="HiBy R4" />
+                HiBy R4<br><small style="color:#C2410C;">~5,75 triệu</small>
+              </th>
+              <th>
+                <img class="th-dap-thumb" src="./assets/dap_ap80_promax.jpg" alt="AP80 Pro Max" />
+                AP80 Pro Max<br><small style="color:var(--mint);">~4,5 – 5,5 triệu</small>
+              </th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Trái tim giải mã (DAC)</strong></td>
-              <td class="col-q2">4 chip CS43131 (Âm ấm dày, sâu sân khấu)</td>
-              <td>2 chip ES9219C (Âm sáng rõ, có MSEB)</td>
-              <td class="col-old">2 chip ES9219C đời cũ</td>
+              <td><strong>Mở thẳng Muse &amp; Liền nhạc 3s</strong></td>
+              <td><span class="tag-no">❌ Không cài Muse</span><br><small>Chỉ nối bài 0s (Gapless)</small></td>
+              <td class="col-q2"><span class="tag-yes">✅ Chuẩn 100%</span><br><small>Mở Muse + Crossfade đúng 3,0s</small></td>
+              <td class="col-q2"><span class="tag-yes">✅ Chuẩn 100%</span><br><small>Mở Muse + Crossfade đúng 3,0s</small></td>
+              <td><span class="tag-mid">🟡 Không cài Muse</span><br><small>Crossfade cố định ~1–2s</small></td>
             </tr>
             <tr>
-              <td><strong>Sức kéo tai nghe (32Ω)</strong></td>
-              <td class="col-q2">425 mW (Cổng 4.4mm — Khỏe gấp 2,2 lần)</td>
-              <td>190 mW (Cổng 4.4mm chuẩn mới)</td>
-              <td class="col-old">190 mW (Cổng 2.5mm cũ dễ gãy)</td>
+              <td><strong>Chip giải mã (DAC)</strong></td>
+              <td>4× CS43131 (Âm ấm dày)</td>
+              <td class="col-q2">2× CS43198 + 2× Amp rời</td>
+              <td class="col-q2">4× ES9018C2M (Mạch Class A)</td>
+              <td>2× ES9219C + MSEB</td>
             </tr>
             <tr>
-              <td><strong>Màn hình & Thao tác</strong></td>
-              <td class="col-q2">2.09" + Bánh xe xoay Click-Wheel kiểu iPod</td>
-              <td>Cảm ứng lớn 2.95" (Xem lời nhạc rộng rãi)</td>
-              <td class="col-old">2.45" nhỏ</td>
+              <td><strong>Công suất cổng 4.4mm</strong></td>
+              <td>425 mW @ 32Ω</td>
+              <td class="col-q2"><strong>700 mW @ 32Ω (Khỏe nhất)</strong></td>
+              <td class="col-q2">525 mW @ 32Ω</td>
+              <td>190 mW @ 32Ω</td>
             </tr>
             <tr>
-              <td><strong>Wi-Fi & Kết nối</strong></td>
-              <td class="col-q2">Wi-Fi 2.4/5GHz + Bluetooth 5.2 hai chiều</td>
-              <td>Wi-Fi 2.4GHz + Bluetooth 5.1 hai chiều</td>
-              <td class="col-old">Không có Wi-Fi • BT 4.2</td>
+              <td><strong>Hệ điều hành &amp; Màn hình</strong></td>
+              <td>MTouch OS • 2.09" + Vòng xoay iPod</td>
+              <td class="col-q2">Android 13 • Cảm ứng 4.7" mỏng</td>
+              <td class="col-q2">Android 12 • Cảm ứng 4.7" IPS</td>
+              <td>HiByOS • Cảm ứng 2.95"</td>
             </tr>
             <tr>
-              <td><strong>Pin & Trọng lượng</strong></td>
-              <td class="col-q2">1.850 mAh (~13,5 giờ) • Nhẹ 83g</td>
-              <td>1.300 mAh (~10–12 giờ) • Nhẹ 81g</td>
-              <td class="col-old">800 mAh • 72g</td>
+              <td><strong>Trọng lượng &amp; Pin</strong></td>
+              <td>Siêu nhẹ 83g • ~12,5–13,5 giờ</td>
+              <td class="col-q2">Mỏng nhẹ 156g • ~12,5 giờ</td>
+              <td class="col-q2">Đầm chắc 231g • ~11 giờ</td>
+              <td>Siêu nhẹ 81g • ~10–12 giờ</td>
+            </tr>
+            <tr>
+              <td><strong>Chép kho nhạc 54,5 GB (.flac + .lrc)</strong></td>
+              <td>✅ Thẻ microSD tới 2TB</td>
+              <td class="col-q2">✅ Bộ nhớ 32GB + Thẻ tới 2TB</td>
+              <td class="col-q2">✅ Bộ nhớ 32GB + Thẻ tới 2TB</td>
+              <td>✅ Thẻ microSD tới 2TB</td>
             </tr>
           </tbody>
         </table>
@@ -1218,6 +1390,22 @@
     </div>
   </div>
 
+  <!-- PRODUCT PHOTO ZOOM LIGHTBOX MODAL -->
+  <div class="modal-backdrop" id="photo-modal" onclick="if(event.target===this)closePhotoModal()">
+    <div class="cert-card" style="max-width:560px; padding:22px 20px;">
+      <div class="envelope-flap-badge" id="photo-modal-badge">📸 Ảnh Thật Sản Phẩm</div>
+      <div style="background:#FFFFFF; border:1.8px solid #F1DCE3; border-radius:20px; padding:12px; margin:6px 0 12px;">
+        <img id="photo-modal-img" src="./assets/dap_shanling_q2.jpg" alt="Ảnh phóng to máy nghe nhạc" style="width:100%; height:290px; object-fit:contain; margin:0;" />
+      </div>
+      <h3 id="photo-modal-title" style="font-family:'Nunito',sans-serif; font-size:22px; font-weight:900; margin-bottom:4px;"></h3>
+      <p id="photo-modal-desc" style="font-size:13.8px; color:var(--ink-muted); margin-bottom:16px;"></p>
+      <button type="button" class="btn-copy" id="photo-modal-pick" style="background:var(--rose);">
+        💖 Chọn Gói Này Trình Ký Luôn!
+      </button>
+      <button type="button" class="btn-close-modal" onclick="closePhotoModal()">Đóng ảnh phóng to</button>
+    </div>
+  </div>
+
   <script>
     document.documentElement.classList.add('js-ready');
 
@@ -1234,14 +1422,44 @@
 
     const plans = {
       q2: {
-        name: "Phương Án A — Shanling Q2 (Quad-DAC 4× CS43131)",
+        name: "Phương Án A — Shanling Q2 (Quad-DAC 4× CS43131 • Kiểu iPod 83g)",
         budget: "~5,0 – 5,65 triệu VNĐ",
-        short: "Shanling Q2 (Gói Chân Ái Dùng Bền 5–7 Năm)"
+        short: "Shanling Q2 (Kiểu iPod Hoài Cổ • 4 chip DAC)",
+        photo: "./assets/dap_shanling_q2.jpg",
+        activeLabel: "💖 Đang chọn: Bé iPod hoài cổ Shanling Q2",
+        idleLabel: "Chạm để chọn Shanling Q2 (Kiểu iPod 83g)",
+        stageReaction: "🥰 Oaaa Vợ đang ngắm bé Shanling Q2 vòng xoay iPod siêu cưng kìa!",
+        desc: "Nhỏ gọn 83g với vòng xoay Click-Wheel kiểu iPod cổ điển, 4 chip DAC CS43131 ấm mượt, chép trọn 54,5 GB nhạc + lời .lrc của chồng."
+      },
+      jm21: {
+        name: "Phương Án B — FiiO JM21 (Android 13 • Nạp Muse + Liền nhạc 3s)",
+        budget: "~5,4 – 5,5 triệu VNĐ",
+        short: "FiiO JM21 (Chạy thẳng Muse + Liền nhạc 3 giây)",
+        photo: "./assets/dap_fiio_jm21.jpg",
+        activeLabel: "🔥 Đang chọn: FiiO JM21 (Chuẩn Muse + Liền nhạc 3s)",
+        idleLabel: "Chạm để chọn FiiO JM21 (Chuẩn Muse + Liền nhạc 3s)",
+        stageReaction: "🎶 Tuyệt đỉnh!! Gói FiiO JM21 mở thẳng Muse Lossless & liền nhạc 3 giây mượt như nhung!",
+        desc: "Mỏng nhẹ thanh lịch, công suất 700mW khỏe nhất hội, chạy Android 13 mở thẳng Muse Lossless và hỗ trợ Crossfade gối nhạc chuẩn 3,0 giây."
+      },
+      r4: {
+        name: "Phương Án C — HiBy R4 (4 DAC Class A • Nạp Muse + Liền nhạc 3s)",
+        budget: "~5,75 triệu VNĐ",
+        short: "HiBy R4 (4 DAC Mạch Class A + Chạy Muse 3 giây)",
+        photo: "./assets/dap_hiby_r4.jpg",
+        activeLabel: "⚡ Đang chọn: HiBy R4 (4 DAC Class A + Muse 3s)",
+        idleLabel: "Chạm để chọn HiBy R4 (4 DAC Class A + Muse 3s)",
+        stageReaction: "⚡ Ngầu quá Vợ ơi! HiBy R4 có hẳn mạch Class A ấm dày lại chạy được cả Muse + liền nhạc 3 giây!",
+        desc: "Thiết kế Mecha cá tính, 4 chip DAC phối hợp mạch khuếch đại Class A cao cấp, chạy Android 12 mở thẳng Muse & Crossfade chuẩn 3,0 giây."
       },
       promax: {
-        name: "Phương Án B — Hidizs AP80 Pro Max (Dual DAC + Màn 2.95 inch)",
-        budget: "~4,5 – 5,8 triệu VNĐ",
-        short: "Hidizs AP80 Pro Max (Gói Ngoan Ngoãn Tiết Kiệm)"
+        name: "Phương Án D — Hidizs AP80 Pro Max (Mini 81g • Màn 2.95 inch)",
+        budget: "~4,5 – 5,5 triệu VNĐ",
+        short: "Hidizs AP80 Pro Max (Mini Bỏ Túi Tiết Kiệm)",
+        photo: "./assets/dap_ap80_promax.jpg",
+        activeLabel: "🧸 Đang chọn: Gói Mini Tiết Kiệm Hidizs AP80 Pro Max",
+        idleLabel: "Chạm để chọn gói Mini AP80 Pro Max",
+        stageReaction: "🧸 Gói AP80 Pro Max tí hon 81g vừa xinh vừa tiết kiệm quỹ nhà cho Vợ yêu!",
+        desc: "Siêu nhỏ gọn 81g bằng bao diêm với núm vặn mạ vàng, 2 chip DAC ES9219C, chép nhạc thẻ nhớ & có nút Crossfade nhẹ mặc định."
       }
     };
 
@@ -1393,28 +1611,44 @@
       setTimeout(() => toast.remove(), 1600);
     }
 
-    /* --- PLAN SELECTION & PLEDGES --- */
+    /* --- PLAN SELECTION, PHOTO LIGHTBOX & PLEDGES --- */
     function selectPlan(planKey, ev) {
+      if (!plans[planKey]) return;
       currentPlan = planKey;
-      document.getElementById('card-q2').classList.toggle('selected', planKey === 'q2');
-      document.getElementById('card-promax').classList.toggle('selected', planKey === 'promax');
-
-      document.getElementById('ind-q2').textContent = planKey === 'q2'
-        ? '💖 Đang chọn: Thưởng lớn Shanling Q2 cho chồng ngoan'
-        : 'Chạm để chọn gói Shanling Q2';
-
-      document.getElementById('ind-promax').textContent = planKey === 'promax'
-        ? '🧸 Đang chọn: Gói Tiết Kiệm Hidizs AP80 Pro Max'
-        : 'Chạm để chọn gói Tiết Kiệm AP80 Pro Max';
+      Object.keys(plans).forEach(k => {
+        const card = document.getElementById('card-' + k);
+        const ind = document.getElementById('ind-' + k);
+        if (card) card.classList.toggle('selected', k === planKey);
+        if (ind) ind.textContent = (k === planKey) ? plans[k].activeLabel : plans[k].idleLabel;
+      });
 
       document.getElementById('selected-summary').textContent =
         plans[planKey].name + ' (' + plans[planKey].budget + ')';
 
       document.getElementById('stage-gif').src = GIF_KISS;
-      document.getElementById('stage-msg').textContent = planKey === 'q2'
-        ? '🥰 Oaaa Vợ đang ngắm gói Shanling Q2 chân ái cho Dudu kìa!'
-        : '🧸 Gói AP80 Pro Max vừa xịn vừa tiết kiệm quỹ nhà cho Vợ yêu!';
+      document.getElementById('stage-msg').textContent = plans[planKey].stageReaction;
       if (ev && ev.clientX) burstHeartsAt(ev.clientX, ev.clientY, 6);
+    }
+
+    function zoomProductPhoto(planKey, ev) {
+      if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
+      const p = plans[planKey];
+      if (!p) return;
+      document.getElementById('photo-modal-img').src = p.photo;
+      document.getElementById('photo-modal-badge').textContent = '📸 Ảnh Thật Sản Phẩm • ' + p.budget;
+      document.getElementById('photo-modal-title').textContent = p.short;
+      document.getElementById('photo-modal-desc').textContent = p.desc;
+      const pickBtn = document.getElementById('photo-modal-pick');
+      pickBtn.onclick = function () {
+        selectPlan(planKey);
+        closePhotoModal();
+        spawnHearts(8);
+      };
+      document.getElementById('photo-modal').classList.add('open');
+    }
+
+    function closePhotoModal() {
+      document.getElementById('photo-modal').classList.remove('open');
     }
 
     function updatePledges(ev) {
@@ -1642,7 +1876,14 @@
       if (extra) checked.push(`<li>👑 <strong>Điều khoản Vợ ghi thêm:</strong> ${escapeHtml(extra)}</li>`);
 
       document.getElementById('cert-details').innerHTML = `
-        <div style="margin-bottom:8px;"><strong>🎧 Máy được duyệt:</strong> <span style="color:var(--rose-dark); font-weight:800;">${escapeHtml(p.short)}</span> (${escapeHtml(p.budget)})</div>
+        <div style="display:flex; align-items:center; gap:12px; background:#FFFFFF; border:1.5px solid #F2DCE3; border-radius:14px; padding:10px 12px; margin-bottom:10px;">
+          <img src="${p.photo}" alt="${escapeHtml(p.short)}" style="width:68px; height:54px; object-fit:contain; margin:0; flex-shrink:0;" />
+          <div>
+            <div style="font-size:12px; color:var(--ink-muted); font-weight:700;">🎧 Thiết bị Bộ Trưởng phê duyệt:</div>
+            <div style="color:var(--rose-dark); font-weight:900; font-size:14.5px;">${escapeHtml(p.short)}</div>
+            <div style="font-size:12.5px; font-weight:700; color:var(--ink-brown);">Ngân sách: ${escapeHtml(p.budget)}</div>
+          </div>
+        </div>
         <div style="margin-bottom:4px;"><strong>🤝 Cam kết Dudu đã ký nhận:</strong></div>
         <ul style="list-style:none; padding-left:4px; display:flex; flex-direction:column; gap:4px;">
           ${checked.join('') || '<li>✅ Ngoan ngoãn yêu chiều Vợ 100%</li>'}
