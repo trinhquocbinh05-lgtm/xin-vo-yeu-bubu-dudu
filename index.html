@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>💌 Tâm Thư Gấu Dudu Kính Trình Vợ Yêu Bubu 🥺💕</title>
+  <meta name="description" content="Đơn xin Bộ Trưởng Tài Chính kiêm Nóc Nhà Tối Cao phê duyệt cấp vốn sắm máy nghe nhạc bé xíu cho chồng ngoan — Kèm clip hoạt hình Bubu & Dudu dễ thương!" />
+  <meta property="og:url" content="https://xin-vo-yeu-bubu-dudu.vercel.app/">
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="💌 Tâm Thư Năn Nỉ Vợ Yêu Cấp Vốn • Gấu Dudu Kính Trình 🥺💕" />
+  <meta property="og:description" content="Bubu Xinh Đẹp ơi mở phong bì xem tâm thư và clip phim ngắn Dudu tự làm riêng tặng Vợ nhé ạ!" />
+  <meta property="og:image" content="/assets/og_banner.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FFF7F2;
+      --bg-paper: #FFFFFF;
+      --bg-soft-pink: #FFF0F4;
+      --bg-soft-honey: #FFF5E8;
+      --bg-soft-mint: #ECFDF5;
+      --ink-brown: #43281C;
+      --ink-muted: #7C5A4B;
+      --border-tan: #EBCFC0;
+      --border-dark: #5C3A2E;
+      --rose: #EC4872;
+      --rose-dark: #C83259;
+      --rose-light: #FFD8E4;
+      --honey: #D97724;
+      --mint: #168A5E;
+      --shadow-sticker: 0 7px 0 #EAD2C2;
+      --radius-lg: 26px;
+      --radius-md: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(#F3C5D3 1.4px, transparent 1.4px),
+        radial-gradient(#EAD2C0 1.3px, #FFF7F2 1.3px);
+      background-size: 44px 44px;
+      background-position: 0 0, 22px 22px;
+      color: var(--ink-brown);
+      line-height: 1.65;
+      padding: 20px 14px 110px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* 60fps Ambient Sakura & Confetti Canvas Layers */
+    #sakura-canvas, #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+    }
+    #sakura-canvas { z-index: 1; }
+    #confetti-canvas { z-index: 1400; }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 5;
+    }
+
+    /* --- 1. CUTE WAX-SEALED LOVE ENVELOPE INTRO OVERLAY --- */
+    .envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1300;
+      background: radial-gradient(circle at 50% 35%, #FFF5F8 0%, #FFE6EE 58%, #FDE2D4 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .envelope-overlay.opened {
+      opacity: 0;
+      transform: scale(1.12);
+      pointer-events: none;
+    }
+    .envelope-box {
+      background: #FFFFFF;
+      border: 3px solid var(--border-dark);
+      border-radius: 32px;
+      max-width: 460px;
+      width: 100%;
+      padding: 30px 24px 28px;
+      text-align: center;
+      box-shadow: 0 14px 0 #E7B8C6, 0 24px 48px rgba(92,58,46,0.14);
+      position: relative;
+      animation: floatBob 3.2s ease-in-out infinite;
+    }
+    .envelope-flap-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-soft-pink);
+      border: 1.8px solid #F6B3C5;
+      color: var(--rose-dark);
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .envelope-box img {
+      width: 168px;
+      height: 168px;
+      object-fit: contain;
+      margin: 4px auto 10px;
+      display: block;
+      filter: drop-shadow(0 8px 14px rgba(236,72,114,0.16));
+    }
+    .envelope-title {
+      font-family: 'Nunito', sans-serif;
+      font-size: 25px;
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 8px;
+      color: var(--ink-brown);
+    }
+    .envelope-sub {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin-bottom: 20px;
+    }
+    .wax-seal-btn {
+      background: linear-gradient(135deg, #FF658B 0%, #E13664 100%);
+      color: #FFFFFF;
+      font-family: 'Nunito', sans-serif;
+      font-size: 18px;
+      font-weight: 900;
+      border: 2.5px solid var(--border-dark);
+      border-radius: 999px;
+      padding: 14px 28px;
+      width: 100%;
+      cursor: pointer;
+      box-shadow: 0 6px 0 var(--border-dark), 0 0 0 6px rgba(236,72,114,0.18);
+      animation: pulseSeal 1.8s ease-in-out infinite;
+      transition: transform 0.15s ease;
+    }
+    .wax-seal-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--border-dark);
+    }
+    @keyframes pulseSeal {
+      0%, 100% { box-shadow: 0 6px 0 var(--border-dark), 0 0 0 4px rgba(236,72,114,0.16); }
+      50% { box-shadow: 0 6px 0 var(--border-dark), 0 0 0 12px rgba(236,72,114,0.28); }
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes wiggleCute {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-4deg) scale(1.04); }
+      75% { transform: rotate(4deg) scale(1.04); }
+    }
+    @keyframes jellyBounce {
+      0% { transform: scale(1); }
+      30% { transform: scale(1.22, 0.84); }
+      55% { transform: scale(0.9, 1.12); }
+      75% { transform: scale(1.06, 0.96); }
+      100% { transform: scale(1); }
+    }
+    .jelly-active { animation: jellyBounce 0.52s ease !important; }
+
+    /* Scroll Reveal Cards */
+    .reveal-card {
+      opacity: 0;
+      transform: translateY(24px) scale(0.985);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1.22, 0.36, 1);
+    }
+    .reveal-card.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Official Cute Petition Sheet */
+    .petition-header {
+      background: var(--bg-paper);
+      border: 2.5px solid var(--border-dark);
+      border-radius: 30px;
+      padding: 26px 26px 30px;
+      box-shadow: 0 10px 0 #E8C5B8;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .petition-header::before {
+      content: "🐾 💕 🌸 💕 🐾";
+      position: absolute;
+      top: 10px;
+      right: 22px;
+      font-size: 13px;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .stamp-ribbon {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+      border-bottom: 2px dashed var(--border-tan);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .urgent-pill {
+      background: linear-gradient(90deg, #FFE4EC, #FFF0F5, #FFE4EC);
+      background-size: 200% 100%;
+      animation: shimmerBg 3s linear infinite;
+      color: var(--rose-dark);
+      border: 1.5px solid #F7B0C2;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    @keyframes shimmerBg {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.32fr 0.88fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-family: 'Nunito', 'Be Vietnam Pro', sans-serif;
+      font-size: clamp(25px, 4vw, 37px);
+      font-weight: 900;
+      line-height: 1.22;
+      color: var(--ink-brown);
+      margin-bottom: 14px;
+    }
+
+    .hero-title span.highlight {
+      color: var(--rose);
+      background: linear-gradient(180deg, transparent 60%, #FFD4E1 60%);
+      padding: 0 5px;
+      border-radius: 6px;
+    }
+
+    .recipient-box {
+      background: linear-gradient(135deg, #FFF6EB 0%, #FFF0F4 100%);
+      border: 1.8px solid #F3C8B6;
+      border-radius: var(--radius-md);
+      padding: 14px 17px;
+      font-size: 14.2px;
+      margin-bottom: 14px;
+    }
+
+    .hero-plea {
+      font-size: 14.8px;
+      color: var(--ink-muted);
+      font-style: italic;
+      margin-bottom: 14px;
+    }
+
+    /* Cute Sweet-Talk Generator Bar */
+    .sweet-talk-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: #FFF5F8;
+      border: 1.8px dashed #F3AFC2;
+      padding: 10px 14px;
+      border-radius: 16px;
+    }
+    .btn-sweet {
+      background: #FFFFFF;
+      color: var(--rose-dark);
+      border: 1.8px solid var(--rose);
+      box-shadow: 0 3px 0 #F5B8C8;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 12.8px;
+      cursor: pointer;
+      transition: transform 0.15s;
+      white-space: nowrap;
+    }
+    .btn-sweet:hover { transform: scale(1.04); background: #FFF0F4; }
+    .btn-sweet:active { transform: translateY(2px); }
+    .sweet-quote-text {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-brown);
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .hero-stickers {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #FFF1F5 70%, #FFF6EA 100%);
+      border: 2.2px dashed #F2B5C6;
+      border-radius: 26px;
+      padding: 18px 14px;
+      text-align: center;
+      position: relative;
+      cursor: pointer;
+    }
+    .hero-stickers img.main-gif {
+      width: 188px;
+      height: auto;
+      object-fit: contain;
+      animation: floatBob 3s ease-in-out infinite;
+      filter: drop-shadow(0 8px 14px rgba(92,58,46,0.12));
+    }
+    .tap-hint {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: #FFFFFF;
+      border: 1px solid #F4BAC9;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--rose-dark);
+      padding: 2px 9px;
+    }
+    .sticker-caption {
+      margin-top: 8px;
+      font-size: 12.8px;
+      font-weight: 800;
+      color: var(--rose-dark);
+      background: #FFFFFF;
+      border: 1.5px solid #F5C2CE;
+      padding: 5px 13px;
+      border-radius: 999px;
+      box-shadow: 0 3px 0 #F7DCE3;
+    }
+
+    /* Section Cards */
+    .section-card {
+      background: var(--bg-paper);
+      border: 2px solid var(--border-tan);
+      border-radius: var(--radius-lg);
+      padding: 25px 26px;
+      box-shadow: var(--shadow-sticker);
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .section-head img.mini-gif {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      background: linear-gradient(145deg, #FFF0F4, #FFF8EC);
+      border-radius: 18px;
+      padding: 4px;
+      border: 1.8px solid #F6BDCB;
+      flex-shrink: 0;
+      cursor: pointer;
+      animation: wiggleCute 4.2s ease-in-out infinite;
+    }
+    .section-head h2 {
+      font-family: 'Nunito', sans-serif;
+      font-size: clamp(19.5px, 3vw, 24px);
+      font-weight: 900;
+      color: var(--ink-brown);
+      line-height: 1.28;
+    }
+    .section-head p {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    /* 3 Cute Reasons Grid */
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+    .reason-tile {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFF9FB 100%);
+      border: 1.8px solid var(--border-tan);
+      border-radius: 20px;
+      padding: 18px;
+      transition: transform 0.25s cubic-bezier(0.22, 1.3, 0.36, 1), border-color 0.2s, box-shadow 0.2s;
+    }
+    .reason-tile:hover {
+      transform: translateY(-5px) rotate(-0.6deg);
+      border-color: #F09CB3;
+      box-shadow: 0 8px 0 #F7D7E0;
+    }
+    .reason-icon {
+      font-size: 28px;
+      margin-bottom: 8px;
+      display: inline-block;
+      animation: floatBob 2.8s ease-in-out infinite;
+    }
+    .reason-tile h3 {
+      font-size: 15.5px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--ink-brown);
+    }
+    .reason-tile p {
+      font-size: 13.6px;
+      color: var(--ink-muted);
+    }
+
+    /* Two Product Proposal Cards */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+    .opt-card {
+      border: 2.5px solid var(--border-tan);
+      border-radius: 24px;
+      padding: 22px;
+      background: #FFFFFF;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.22, 1.2, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .opt-card:hover { transform: translateY(-4px); }
+    .opt-card.selected {
+      border-color: var(--rose);
+      background: linear-gradient(180deg, #FFF4F7 0%, #FFFFFF 52%);
+      box-shadow: 0 9px 0 #F4B6C7;
+      transform: translateY(-3px);
+    }
+    .ribbon-corner {
+      position: absolute;
+      top: -11px;
+      right: 18px;
+      background: linear-gradient(135deg, #FF5D87, #E13563);
+      color: #FFF;
+      font-size: 11.5px;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-dark);
+      box-shadow: 0 3px 0 rgba(92,58,46,0.2);
+    }
+    .opt-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+    .badge-dream { background: #FFE2EC; color: var(--rose-dark); border: 1px solid #F6ADC0; }
+    .badge-saver { background: var(--bg-soft-mint); color: var(--mint); border: 1px solid #A7F3D0; }
+    .opt-title {
+      font-family: 'Nunito', sans-serif;
+      font-size: 23px;
+      font-weight: 900;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .opt-price {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--rose-dark);
+      margin-bottom: 12px;
+    }
+    .opt-price small { font-size: 12.5px; font-weight: 600; color: var(--ink-muted); }
+    .opt-story {
+      font-size: 13.6px;
+      color: var(--ink-brown);
+      background: #FFF9F3;
+      border-left: 3.5px solid var(--honey);
+      padding: 10px 12px;
+      border-radius: 0 12px 12px 0;
+      margin-bottom: 14px;
+    }
+    .spec-pills {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13.4px;
+      margin-bottom: 16px;
+    }
+    .spec-pills li { display: flex; align-items: flex-start; gap: 8px; }
+    .select-indicator {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1.8px solid var(--border-tan);
+      background: #FFF8F2;
+      font-weight: 800;
+      font-size: 13.5px;
+      color: var(--ink-brown);
+      text-align: center;
+      transition: all 0.2s;
+    }
+    .opt-card.selected .select-indicator {
+      background: var(--rose);
+      border-color: var(--border-dark);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 var(--border-dark);
+    }
+
+    .saving-note {
+      background: var(--bg-soft-mint);
+      border: 1.8px solid #A7E8CA;
+      border-radius: 16px;
+      padding: 13px 16px;
+      font-size: 13.5px;
+      color: #135E40;
+      margin-bottom: 18px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1.8px solid var(--border-tan);
+      border-radius: 16px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.3px; background: #FFFFFF; }
+    th, td { padding: 11px 13px; text-align: left; border-bottom: 1px solid #F1E3D8; }
+    th { background: #FFF4EC; font-weight: 800; color: var(--ink-brown); white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    td.col-q2 { background: #FFF8FA; font-weight: 600; }
+    td.col-old { color: #9C8276; font-size: 12.6px; }
+
+    /* Husband Commitments Checklist */
+    .meter-bar-wrap {
+      background: #F6E6DC;
+      border-radius: 999px;
+      height: 18px;
+      overflow: hidden;
+      margin: 10px 0 18px;
+      border: 1.5px solid #E2C5B5;
+      padding: 2px;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #FB923C, #EC4872, #F43F5E);
+      background-size: 200% 100%;
+      animation: shimmerBg 2.4s linear infinite;
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .pledge-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .pledge-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      background: #FFFDFB;
+      border: 1.8px solid var(--border-tan);
+      border-radius: 16px;
+      cursor: pointer;
+      font-size: 13.6px;
+      font-weight: 600;
+      user-select: none;
+      transition: transform 0.16s, border-color 0.2s, background 0.2s;
+    }
+    .pledge-item:hover { transform: translateY(-2px); }
+    .pledge-item input { margin-top: 3px; accent-color: var(--rose); width: 18px; height: 18px; flex-shrink: 0; }
+    .pledge-item.checked { background: #FFF5F8; border-color: #F3ACC0; }
+
+    .custom-clause {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      border: 2px dashed #E7AFC0;
+      background: #FFFAFB;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink-brown);
+      outline: none;
+    }
+    .custom-clause:focus { border-style: solid; border-color: var(--rose); background: #FFFFFF; }
+
+    /* Cinema Section */
+    .cinema-card {
+      background: linear-gradient(180deg, #FFFDFB 0%, #FFF2F6 100%);
+      border: 2.5px solid var(--border-dark);
+    }
+    .cinema-frame {
+      border: 2.5px solid var(--border-dark);
+      border-radius: 22px;
+      overflow: hidden;
+      background: #FFF8F2;
+      box-shadow: 0 8px 22px rgba(67,40,28,0.11);
+      position: relative;
+    }
+
+    /* Final Approval Box */
+    .approval-zone {
+      background: radial-gradient(circle at 50% 10%, #FFFFFF 0%, #FFF0F5 88%);
+      border: 2.5px solid var(--border-dark);
+      border-radius: 30px;
+      padding: 30px 24px 34px;
+      text-align: center;
+      box-shadow: 0 11px 0 #E7C2B5;
+      position: relative;
+    }
+    .reaction-stage {
+      min-height: 162px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .reaction-stage img {
+      width: 142px;
+      height: 142px;
+      object-fit: contain;
+      margin-bottom: 10px;
+      cursor: pointer;
+      animation: floatBob 2.6s ease-in-out infinite;
+    }
+    .plea-bubble {
+      display: inline-block;
+      background: #FFFFFF;
+      border: 2px solid var(--border-dark);
+      border-radius: 999px;
+      padding: 8px 20px;
+      font-weight: 800;
+      font-size: 14.2px;
+      color: var(--ink-brown);
+      box-shadow: 0 4px 0 #EAD2C2;
+      max-width: 95%;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      margin-top: 20px;
+      position: relative;
+      min-height: 72px;
+    }
+    .btn-approve {
+      background: linear-gradient(135deg, #FF5E88 0%, #E03562 100%);
+      color: #FFFFFF;
+      font-family: 'Nunito', sans-serif;
+      font-size: 19px;
+      font-weight: 900;
+      border: 2.5px solid var(--border-dark);
+      padding: 15px 32px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 0 var(--border-dark), 0 10px 22px rgba(229,83,115,0.28);
+      transition: transform 0.18s ease;
+    }
+    .btn-approve:hover { transform: translateY(-2px) scale(1.03); }
+    .btn-approve:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--border-dark); }
+
+    .btn-deny {
+      background: #F4EAE2;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1.5px solid #D6C1B3;
+      padding: 11px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.22, 1.3, 0.36, 1);
+    }
+
+    /* Floating Spinning Vinyl BGM Mini-Player */
+    .vinyl-dock {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border: 2px solid var(--border-dark);
+      box-shadow: 0 5px 0 #E5C2B3, 0 8px 20px rgba(67,40,28,0.14);
+      padding: 7px 14px 7px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s;
+    }
+    .vinyl-dock:hover { transform: translateY(-2px) scale(1.02); }
+    .vinyl-disc {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFD6E2 0 24%, #5C3A2E 25% 32%, #2B1810 33% 68%, #43281C 69% 100%);
+      border: 1.5px solid var(--border-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+    .vinyl-dock.playing .vinyl-disc {
+      animation: spinVinyl 3.6s linear infinite;
+    }
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    .vinyl-meta strong { font-size: 12px; color: var(--rose-dark); }
+    .vinyl-meta span { font-size: 11px; color: var(--ink-muted); font-weight: 600; }
+
+    /* Cute Toast Bubble on Sticker Tap */
+    .sticker-toast {
+      position: fixed;
+      z-index: 1350;
+      background: #FFFFFF;
+      border: 2px solid var(--border-dark);
+      box-shadow: 0 4px 0 #F2BAC9;
+      color: var(--rose-dark);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      pointer-events: none;
+      animation: toastPop 1.6s ease forwards;
+    }
+    @keyframes toastPop {
+      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.8); }
+      18% { opacity: 1; transform: translate(-50%, -10px) scale(1.04); }
+      80% { opacity: 1; transform: translate(-50%, -22px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -36px) scale(0.92); }
+    }
+
+    /* Certificate Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(67, 40, 28, 0.6);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1380;
+    }
+    .modal-backdrop.open { display: flex; }
+    .cert-card {
+      background: #FFFFFF;
+      border: 3px solid var(--border-dark);
+      border-radius: 30px;
+      max-width: 540px;
+      width: 100%;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 14px 0 #D9B3A3;
+      position: relative;
+      animation: popIn 0.36s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.82) translateY(18px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .cert-card img { width: 145px; height: 145px; object-fit: contain; margin-bottom: 6px; }
+    .cert-stamp {
+      display: inline-block;
+      border: 2.5px solid var(--mint);
+      color: var(--mint);
+      background: var(--bg-soft-mint);
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      padding: 5px 15px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      animation: stampSlam 0.48s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+    @keyframes stampSlam {
+      0% { transform: scale(2.1) rotate(-12deg); opacity: 0; }
+      70% { transform: scale(0.93) rotate(2deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .cert-summary {
+      text-align: left;
+      background: #FFF9F5;
+      border: 1.8px dashed var(--border-tan);
+      border-radius: 18px;
+      padding: 14px 16px;
+      font-size: 13.6px;
+      margin: 14px 0 18px;
+    }
+    .btn-copy {
+      background: var(--mint);
+      color: #FFFFFF;
+      border: 2px solid var(--border-dark);
+      box-shadow: 0 4px 0 var(--border-dark);
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 14.5px;
+      cursor: pointer;
+      width: 100%;
+      margin-bottom: 10px;
+    }
+    .btn-close-modal {
+      background: transparent;
+      border: none;
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .floating-heart {
+      position: fixed;
+      pointer-events: none;
+      font-size: 20px;
+      animation: floatUp 1.5s ease-out forwards;
+      z-index: 1250;
+    }
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.75) rotate(0deg); }
+      100% { opacity: 0; transform: translate(-50%, -115px) scale(1.3) rotate(14deg); }
+    }
+
+    @media (max-width: 760px) {
+      .hero-grid, .reasons-grid, .options-grid, .pledge-list { grid-template-columns: 1fr; }
+      .petition-header, .section-card, .approval-zone { padding: 20px 16px; }
+      .btn-approve { width: 100%; font-size: 17.5px; padding: 14px 20px; }
+      .vinyl-dock { right: 12px; bottom: 12px; padding: 6px 12px 6px 7px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 60fps Falling Sakura & Confetti Canvases -->
+  <canvas id="sakura-canvas"></canvas>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Romantic Background Audio (Bruno Mars Chorus Loop) -->
+  <audio id="bgm-audio" src="./assets/bgm.mp3" loop preload="auto"></audio>
+
+  <!-- 1. WAX-SEALED LOVE ENVELOPE INTRO GATE -->
+  <div class="envelope-overlay" id="envelope-gate">
+    <div class="envelope-box">
+      <div class="envelope-flap-badge">💌 THƯ MẬT NIÊM PHONG SÁP HỒNG • RIÊNG TẶNG VỢ YÊU</div>
+      <img src="./assets/propose.gif" alt="Gấu Dudu tặng hoa hồng cho Nữ hoàng Bubu" />
+      <h2 class="envelope-title">Kính gửi Nóc Nhà Xinh Đẹp Nhất Thế Gian! 👑💕</h2>
+      <p class="envelope-sub">
+        Chồng ngoan <strong>Gấu Dudu</strong> có một tờ trình nhỏ xíu kèm nhạc & phim hoạt hình tự làm muốn thưa với Bộ Trưởng Bubu ạ...
+      </p>
+      <button class="wax-seal-btn" onclick="openLoveEnvelope()">
+        💖 Chạm Mở Phong Bì & Bật Nhạc Ngay!
+      </button>
+    </div>
+  </div>
+
+  <!-- FLOATING SPINNING VINYL MINI-PLAYER -->
+  <div class="vinyl-dock" id="vinyl-dock" onclick="toggleBgm()">
+    <div class="vinyl-disc">🎵</div>
+    <div class="vinyl-meta">
+      <strong id="vinyl-status">Nhạc nền: Chạm để bật 💕</strong>
+      <span>Just the Way You Are • Hi-Res</span>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- HEADER: CUTE FAMILY FINANCE PETITION -->
+    <header class="petition-header reveal-card visible">
+      <div class="stamp-ribbon">
+        <span>🏠 HỘI ĐỒNG QUẢN TRỊ GIA ĐÌNH • BỘ TÀI CHÍNH TỐI CAO</span>
+        <span class="urgent-pill">🥺 Hồ sơ: Dudu Năn Nỉ Cấp Độ Vũ Trụ</span>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <h1 class="hero-title">
+            Đơn Xin <span class="highlight">Vợ Yêu Cấp Vốn</span> Sắm Máy Nghe Nhạc Bé Xíu Cho Chồng Ngoan
+          </h1>
+          <div class="recipient-box">
+            <div><strong>👑 Kính trình:</strong> Bộ Trưởng Bộ Tài Chính kiêm Nóc Nhà Tối Cao <em>(Bubu Xinh Đẹp)</em></div>
+            <div><strong>🐻 Người làm đơn:</strong> Gấu Dudu <em>(Chồng ngoan tại gia, không la cà, nộp lương đầy đủ)</em></div>
+          </div>
+          <p class="hero-plea">
+            “Vợ yêu ơi, anh đã cân đo đong đếm cả tuần, tự gạch bỏ luôn mẫu cũ để khỏi phí tiền của Vợ, chỉ dám đệ trình 2 phương án nhỏ bằng 2 ngón tay này thôi... Vợ thương tình duyệt cho anh 1 bé nhaaa! 🥺💕”
+          </p>
+
+          <!-- SWEET-TALK GENERATOR -->
+          <div class="sweet-talk-bar">
+            <button type="button" class="btn-sweet" onclick="nextSweetTalk(event)">
+              🍬 Nghe Dudu năn nỉ thêm 1 câu!
+            </button>
+            <div class="sweet-quote-text" id="sweet-quote">
+              “Vợ đẹp vợ hiền nhất nhà, duyệt đơn một phát cả nhà thêm vuiii 🥰✨”
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stickers" onclick="giggleSticker(this, event)">
+          <span class="tap-hint">👆 Chạm nựng gấu!</span>
+          <img class="main-gif" src="./assets/propose.gif" alt="Dudu tặng hoa cho Nữ hoàng Bubu" />
+          <div class="sticker-caption">👑 Bubu nắm quỹ • Dudu ngoan ngoãn xin phép</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: WHY DUDU HUMBLY BEGS -->
+    <section class="section-card reveal-card">
+      <div class="section-head">
+        <img class="mini-gif" src="./assets/beg.gif" alt="Dudu mắt long lanh năn nỉ" onclick="giggleSticker(this, event)" />
+        <div>
+          <h2>1. Ba Lý Do Chính Đáng Khiến Dudu Mắt Long Lanh Xin Vợ</h2>
+          <p>Đầu tư 1 lần duy nhất — lợi ích phục vụ trực tiếp cho bình yên & hạnh phúc của Vợ yêu!</p>
+        </div>
+      </div>
+
+      <div class="reasons-grid">
+        <div class="reason-tile">
+          <span class="reason-icon">📱🔋</span>
+          <h3>Giữ 100% Pin Điện Thoại Trực Tổng Đài Vợ Gọi</h3>
+          <p>Nghe nhạc bằng điện thoại vừa hao pin vừa vướng thông báo công việc. Có máy nghe nhạc riêng (~82g), điện thoại anh lúc nào cũng đầy pin để <strong>Vợ gọi là bắt máy trong 0,5 giây!</strong></p>
+        </div>
+        <div class="reason-tile">
+          <span class="reason-icon">🏡🧸</span>
+          <h3>Thú Vui Lành Mạnh, Quanh Quẩn Bên Vợ</h3>
+          <p>Không la cà quán xá, không nạp game vô bổ. Anh chỉ thích ở nhà cạnh Vợ, nghe nhạc thư giãn đầu óc để cày cuốc kiếm tiền mang về nộp hết cho Nóc Nhà.</p>
+        </div>
+        <div class="reason-tile">
+          <span class="reason-icon">🎶✨</span>
+          <h3>Kho Nhạc Hi-Res 1.650+ Bài Đã Gom Sẵn</h3>
+          <p>Anh đã kỳ công chuẩn bị sẵn hơn 1.650 bài nhạc chất lượng phòng thu 24-bit cho hai vợ chồng cùng nghe khi đi xe, đi chơi — nghe trên điện thoại thường phí mất 80% độ hay!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 2 OPTIONS FOR WIFE TO PICK + TECHNICAL REPORT -->
+    <section class="section-card reveal-card">
+      <div class="section-head">
+        <img class="mini-gif" src="./assets/kiss.gif" alt="Dudu thơm má Bubu" onclick="giggleSticker(this, event)" />
+        <div>
+          <h2>2. Hai Phương Án Đệ Trình Nóc Nhà Cân Nhắc Chọn Lựa</h2>
+          <p>Chạm chọn gói nào Bộ Trưởng thấy ưng bụng nhất ạ (Gói nào Dudu cũng đội ơn Vợ yêu!)</p>
+        </div>
+      </div>
+
+      <div class="saving-note">
+        💡 <strong>Báo cáo tiết kiệm thông minh:</strong> Trước đó anh có xem cả mẫu <strong>Hidizs AP80 Pro-X</strong> đời cũ (~3,8–4,2 triệu), nhưng phát hiện mẫu cũ <em>không có Wi-Fi, màn hình bé và dùng lỗ cắm 2.5mm đời cũ dễ gãy</em>. Anh đã tự giác <strong>gạch bỏ luôn</strong> để không mua nhầm đồ lỗi thời làm hao hụt ngân sách của Vợ!
+      </div>
+
+      <div class="options-grid">
+        <!-- OPTION A: SHANLING Q2 -->
+        <div class="opt-card selected" id="card-q2" onclick="selectPlan('q2', event)">
+          <span class="ribbon-corner">🌟 Dudu Mơ Ước Nhất</span>
+          <div>
+            <span class="opt-badge badge-dream">🥺✨ Phương Án A • Chân Ái Dùng Bền 5–7 Năm</span>
+            <div class="opt-title">
+              <span>Shanling Q2</span>
+              <span>🎧</span>
+            </div>
+            <div class="opt-price">~7,5 – 8,45 triệu <small>(Chia 5 năm = chỉ ~4.000đ/ngày)</small></div>
+            <div class="opt-story">
+              <strong>Lời thì thầm năn nỉ:</strong> Đắt hơn gói B khoảng 3 triệu nhưng cấu hình gấp đôi, mua 1 lần dùng bền 5–7 năm <strong>tuyệt đối không xin nâng cấp lắt nhắt</strong>. Thiết kế hoài cổ có vòng xoay giống iPod ngày xưa siêu xinh!
+            </div>
+            <ul class="spec-pills">
+              <li>✅ <strong>4 chip giải mã âm thanh (Quad-DAC 4× CS43131):</strong> Giọng hát ấm, dày, mượt như ca sĩ hát trước mặt.</li>
+              <li>✅ <strong>Công suất kéo siêu khỏe 425 mW (cổng 4.4mm):</strong> Mạnh gấp <strong>2,2 lần</strong> bản Pro Max, cắm tai nghe nào cũng hay.</li>
+              <li>✅ <strong>Pin trâu 1.850 mAh (nghe 13,5 tiếng) + Wi-Fi 2 băng tần:</strong> Bền bỉ cả chuyến đi xa cùng Vợ.</li>
+            </ul>
+          </div>
+          <div class="select-indicator" id="ind-q2">💖 Đang chọn: Thưởng lớn Shanling Q2 cho chồng ngoan</div>
+        </div>
+
+        <!-- OPTION B: HIDIZS AP80 PRO MAX -->
+        <div class="opt-card" id="card-promax" onclick="selectPlan('promax', event)">
+          <div>
+            <span class="opt-badge badge-saver">🧸🌿 Phương Án B • Ngoan Ngoãn Tiết Kiệm Quỹ Nhà</span>
+            <div class="opt-title">
+              <span>Hidizs AP80 Pro Max</span>
+              <span>🎶</span>
+            </div>
+            <div class="opt-price">~4,5 – 5,8 triệu <small>(Siêu gọn nhẹ & kinh tế)</small></div>
+            <div class="opt-story">
+              <strong>Lời thì thầm năn nỉ:</strong> Nếu tháng này Bộ Trưởng muốn giữ quỹ tiết kiệm hơn thì duyệt cho anh bé <strong>AP80 Pro Max</strong> này anh cũng sướng rơn cả tuần rồi ạ! Màn hình cảm ứng to xem lời Karaoke hai vợ chồng hát theo cực thích!
+            </div>
+            <ul class="spec-pills">
+              <li>✅ <strong>2 chip giải mã (Dual ESS ES9219C) + MSEB:</strong> Âm thanh trong trẻo, chi tiết, chỉnh ấm/sáng cực dễ.</li>
+              <li>✅ <strong>Màn hình cảm ứng lớn 2.95 inch:</strong> Hiện ảnh bìa album & lời bài hát chạy theo nhạc cực rõ nét.</li>
+              <li>✅ <strong>Đầy đủ cổng 4.4mm đời mới + Wi-Fi + Bluetooth 5.1:</strong> Vượt trội toàn diện so với bản AP80 Pro-X cũ.</li>
+            </ul>
+          </div>
+          <div class="select-indicator" id="ind-promax">Chạm để chọn gói Tiết Kiệm AP80 Pro Max</div>
+        </div>
+      </div>
+
+      <!-- TECHNICAL SUMMARY TABLE -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Hạng mục so sánh</th>
+              <th>Shanling Q2 (Gói Mơ Ước 🥺)</th>
+              <th>Hidizs AP80 Pro Max (Gói Tiết Kiệm 🧸)</th>
+              <th>Hidizs AP80 Pro-X (Đã loại ❌)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Trái tim giải mã (DAC)</strong></td>
+              <td class="col-q2">4 chip CS43131 (Âm ấm dày, sâu sân khấu)</td>
+              <td>2 chip ES9219C (Âm sáng rõ, có MSEB)</td>
+              <td class="col-old">2 chip ES9219C đời cũ</td>
+            </tr>
+            <tr>
+              <td><strong>Sức kéo tai nghe (32Ω)</strong></td>
+              <td class="col-q2">425 mW (Cổng 4.4mm — Khỏe gấp 2,2 lần)</td>
+              <td>190 mW (Cổng 4.4mm chuẩn mới)</td>
+              <td class="col-old">190 mW (Cổng 2.5mm cũ dễ gãy)</td>
+            </tr>
+            <tr>
+              <td><strong>Màn hình & Thao tác</strong></td>
+              <td class="col-q2">2.09" + Bánh xe xoay Click-Wheel kiểu iPod</td>
+              <td>Cảm ứng lớn 2.95" (Xem lời nhạc rộng rãi)</td>
+              <td class="col-old">2.45" nhỏ</td>
+            </tr>
+            <tr>
+              <td><strong>Wi-Fi & Kết nối</strong></td>
+              <td class="col-q2">Wi-Fi 2.4/5GHz + Bluetooth 5.2 hai chiều</td>
+              <td>Wi-Fi 2.4GHz + Bluetooth 5.1 hai chiều</td>
+              <td class="col-old">Không có Wi-Fi • BT 4.2</td>
+            </tr>
+            <tr>
+              <td><strong>Pin & Trọng lượng</strong></td>
+              <td class="col-q2">1.850 mAh (~13,5 giờ) • Nhẹ 83g</td>
+              <td>1.300 mAh (~10–12 giờ) • Nhẹ 81g</td>
+              <td class="col-old">800 mAh • 72g</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 3: HUSBAND COMMITMENTS CHECKLIST -->
+    <section class="section-card reveal-card">
+      <div class="section-head">
+        <img class="mini-gif" src="./assets/hug.gif" alt="Bubu ôm Dudu" onclick="giggleSticker(this, event)" />
+        <div>
+          <h2>3. Bản Cam Kết “Đền Bù Đặc Quyền” Dành Riêng Cho Vợ Yêu</h2>
+          <p>Vợ tích thêm bao nhiêu điều khoản bên dưới, Dudu xin ký nhận thực thi 100% không thiếu chữ nào!</p>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; font-size:13.5px; font-weight:800;">
+        <span>🌡️ Chỉ số Ngoan Ngoãn & Biết Điều của Gấu Dudu:</span>
+        <span id="meter-label" style="color:var(--rose-dark);">100% Tuyệt Đối Nghe Lời Nóc Nhà!</span>
+      </div>
+      <div class="meter-bar-wrap">
+        <div class="meter-fill" id="meter-fill" style="width: 100%;"></div>
+      </div>
+
+      <div class="pledge-list" id="pledge-list">
+        <label class="pledge-item checked">
+          <input type="checkbox" checked onchange="updatePledges(event)" value="Rửa bát, lau nhà, đổ rác tự giác không đợi Vợ nhắc" />
+          <span>🍽️ Tự giác rửa bát, dọn nhà, đổ rác cười tươi không đợi Vợ nhắc nửa lời.</span>
+        </label>
+        <label class="pledge-item checked">
+          <input type="checkbox" checked onchange="updatePledges(event)" value="Massage đấm lưng bóp vai cho Vợ 20 phút mỗi tối" />
+          <span>💆‍♀️ Đấm lưng, bóp vai phục vụ Bộ Trưởng 20 phút mỗi tối kèm nhạc du dương.</span>
+        </label>
+        <label class="pledge-item checked">
+          <input type="checkbox" checked onchange="updatePledges(event)" value="Mời Vợ đi ăn ngon / Trà sữa full topping / Chốt giỏ Shopee" />
+          <span>🧋 Tài trợ ngay chầu ăn ngon + Trà sữa hoặc tất toán giỏ hàng Shopee của Vợ.</span>
+        </label>
+        <label class="pledge-item checked">
+          <input type="checkbox" checked onchange="updatePledges(event)" value="Cam kết không xin mua thêm máy nghe nhạc nào trong 3 năm tới" />
+          <span>🔒 Khóa sổ chi tiêu âm thanh: Cam kết không xin mua thêm máy nào trong 3 năm tới!</span>
+        </label>
+      </div>
+
+      <input
+        type="text"
+        id="wife-extra"
+        class="custom-clause"
+        placeholder="✍️ Điều khoản đặc biệt Vợ yêu muốn ghi thêm (VD: Cuối tuần chở đi dạo phố, chụp 100 tấm ảnh có tâm...)"
+      />
+    </section>
+
+    <!-- SECTION 4: ANIMATED MINI-MOVIE CLIP -->
+    <section class="section-card cinema-card reveal-card">
+      <div class="section-head" style="justify-content: space-between; flex-wrap: wrap;">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <img class="mini-gif" src="./assets/propose.gif" alt="Dudu chiếu phim cho Vợ xem" onclick="giggleSticker(this, event)" />
+          <div>
+            <h2>🎬 4. Phim Ngắn Hoạt Hình 32 Giây: “Nỗi Lòng Chồng Ngoan Dudu”</h2>
+            <p>Dudu tự dựng cả clip hoạt hình có nhạc lãng mạn gửi riêng Bộ Trưởng Bubu xem đỡ mỏi mắt ạ!</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="playClipWithSound(event)"
+          id="btn-unmute-clip"
+          style="background:var(--rose); color:#FFF; border:2px solid var(--border-dark); box-shadow:0 4px 0 var(--border-dark); padding:10px 18px; border-radius:999px; font-weight:800; font-size:13.5px; cursor:pointer;"
+        >
+          🔊 Bấm Phát Clip Có Nhạc Lãng Mạn!
+        </button>
+      </div>
+
+      <div class="cinema-frame">
+        <video
+          id="dudu-movie"
+          controls
+          autoplay
+          loop
+          muted
+          playsinline
+          poster="./assets/poster.jpg"
+          src="./assets/dudu_movie.mp4"
+          style="width: 100%; height: auto; display: block;"
+        ></video>
+      </div>
+      <p style="text-align:center; font-size:13px; color:var(--ink-muted); margin-top:10px;">
+        🎵 <em>Nhạc nền: Bruno Mars — “Just the Way You Are” (vì Vợ yêu lúc nào cũng xinh đẹp tuyệt vời nhất trong mắt Dudu 💕)</em>
+      </p>
+    </section>
+
+    <!-- SECTION 5: INTERACTIVE APPROVAL STAGE -->
+    <section class="approval-zone reveal-card">
+      <div class="reaction-stage">
+        <img id="stage-gif" src="./assets/beg.gif" alt="Dudu chắp tay chờ Vợ duyệt" onclick="giggleSticker(this, event)" />
+        <div class="plea-bubble" id="stage-msg">
+          🥺 Dudu đang chắp tay ngoan ngoãn chờ Bộ Trưởng Bubu ấn nút Phê Duyệt...
+        </div>
+      </div>
+
+      <p style="font-size:14.5px; color:var(--ink-muted); max-width:620px; margin:0 auto;">
+        Gói đang trình ký: <strong id="selected-summary" style="color:var(--rose-dark);">Phương Án A — Shanling Q2 (~7,5 – 8,45 triệu VNĐ)</strong>
+      </p>
+
+      <div class="btn-row">
+        <button class="btn-approve" id="btn-approve" onclick="approvePetition()">
+          ✅ KÝ DUYỆT CẤP VỐN CHO CHỒNG YÊU!
+        </button>
+        <button class="btn-deny" id="btn-deny" onmouseover="teaseDeny()" ontouchstart="teaseDeny(event)" onclick="teaseDeny(event)">
+          😤 Chưa duyệt đâu...
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- CELEBRATION APPROVAL CERTIFICATE MODAL -->
+  <div class="modal-backdrop" id="cert-modal">
+    <div class="cert-card">
+      <div class="cert-stamp">💮 BỘ TRƯỞNG BUBU ĐÃ ĐÓNG DẤU PHÊ DUYỆT</div>
+      <div>
+        <img src="./assets/hug.gif" alt="Bubu và Dudu ôm nhau hạnh phúc" />
+      </div>
+      <h2 style="font-family:'Nunito',sans-serif; font-size:24px; font-weight:900; margin-bottom:6px;">
+        Hoan Hô!! Yêu Vợ Nhất Trên Đời!! 🥰💖
+      </h2>
+      <p style="font-size:14px; color:var(--ink-muted);">
+        Gấu Dudu xin ghi tạc công ơn cấp vốn của Bộ Trưởng Bubu Xinh Đẹp!
+      </p>
+
+      <div class="cert-summary" id="cert-details"></div>
+
+      <button class="btn-copy" id="btn-copy" onclick="copyZaloMessage()">
+        📋 Sao chép Lệnh Phê Duyệt gửi Zalo cho Chồng
+      </button>
+      <button class="btn-close-modal" onclick="closeModal()">Đóng cửa sổ xem lại đơn</button>
+    </div>
+  </div>
+
+  <script>
+    const GIF_BEG = "./assets/beg.gif";
+    const GIF_CRY = "./assets/cry.gif";
+    const GIF_HUG = "./assets/hug.gif";
+    const GIF_KISS = "./assets/kiss.gif";
+
+    let currentPlan = 'q2';
+    let denyCount = 0;
+    let sweetIdx = 0;
+    let bgmPlaying = false;
+
+    const plans = {
+      q2: {
+        name: "Phương Án A — Shanling Q2 (Quad-DAC 4× CS43131)",
+        budget: "~7,5 – 8,45 triệu VNĐ",
+        short: "Shanling Q2 (Gói Chân Ái Dùng Bền 5–7 Năm)"
+      },
+      promax: {
+        name: "Phương Án B — Hidizs AP80 Pro Max (Dual DAC + Màn 2.95")",
+        budget: "~4,5 – 5,8 triệu VNĐ",
+        short: "Hidizs AP80 Pro Max (Gói Ngoan Ngoãn Tiết Kiệm)"
+      }
+    };
+
+    const sweetQuotes = [
+      "“Nhà có Nóc Nhà vừa xinh vừa tâm lý thế này, Dudu nguyện rửa bát trọn đời luôn ạ 🥰✨”",
+      "“Tiền lương anh nộp Vợ cầm, nay xin ứng nhẹ vài phần trăm thôi nhaaa 🥺💕”",
+      "“Có máy nghe nhạc mới, tối nào anh cũng bật nhạc Hi-Res đấm lưng cho Vợ ngủ ngon 💆‍♀️🎶”",
+      "“Mỗi ngày chỉ tốn 4.000đ mà đổi lại chồng vui vẻ cày cuốc gấp đôi năng suất cho Vợ! 💪🐻”",
+      "“Ánh mắt long lanh của Dudu đang phát tín hiệu SOS tới trái tim nhân hậu của Bubu... 🥺🌹”",
+      "“Vợ duyệt gói A hay gói B anh cũng ôm hôn Vợ 100 cái không trượt phát nào! 😘💖”",
+      "“Đi khắp thế gian không ai vừa xinh đẹp vừa thương chồng bằng Bộ Trưởng Bubu nhà mình! 👑✨”"
+    ];
+
+    const stickerToasts = [
+      "Nựng má Vợ yêu cái nè 😘💕",
+      "Dudu ngoan số 1 vũ trụ luôn á 🥺",
+      "Bubu xinh đẹp duyệt cho Dudu nhaaa 💖",
+      "Ôm Nóc Nhà một cái thật chặt!! 🥰🧸",
+      "Thương chồng ngoan đi mà Vợ ơiii 🌸"
+    ];
+
+    const denyPleas = [
+      "Ơ kìa Vợ yêu đừng bấm nút xám này mà, tội nghiệp Dudu huhu 😭",
+      "Dudu hứa rửa bát + đấm lưng đầy đủ luôn màaa, Vợ xét lại đi 🥺",
+      "Nếu gói A hơi cao thì Vợ chạm chọn gói B (AP80 Pro Max) tiết kiệm hơn cho anh cũng được ạ 🧸💕",
+      "Nút Chưa Duyệt trốn mất tiêu rồi Vợ ơi, chỉ có nút Ký Duyệt màu hồng mới ăn thôi ạ 😘✨",
+      "Thương chồng đi mà Nóc Nhà xinh đẹp ơiii, chồng ngoan số 1 luôn á 🥺🌹"
+    ];
+
+    /* --- ENVELOPE GATE & BGM MINI-PLAYER --- */
+    const bgmEl = document.getElementById('bgm-audio');
+    const movieEl = document.getElementById('dudu-movie');
+    const vinylDock = document.getElementById('vinyl-dock');
+    const vinylStatus = document.getElementById('vinyl-status');
+
+    function setBgmState(play) {
+      if (!bgmEl) return;
+      if (play) {
+        bgmEl.volume = 0.42;
+        bgmEl.play().then(() => {
+          bgmPlaying = true;
+          vinylDock.classList.add('playing');
+          vinylStatus.textContent = 'Nhạc nền: Đang phát 💕';
+        }).catch(() => {});
+      } else {
+        bgmEl.pause();
+        bgmPlaying = false;
+        vinylDock.classList.remove('playing');
+        vinylStatus.textContent = 'Nhạc nền: Đã tạm dừng';
+      }
+    }
+
+    function toggleBgm() {
+      if (!bgmPlaying && movieEl && !movieEl.muted && !movieEl.paused) {
+        movieEl.muted = true;
+      }
+      setBgmState(!bgmPlaying);
+    }
+
+    function openLoveEnvelope() {
+      document.getElementById('envelope-gate').classList.add('opened');
+      setBgmState(true);
+      burstHeartsAt(window.innerWidth / 2, window.innerHeight / 2, 16);
+      fireConfetti(70);
+    }
+
+    // Prevent double-audio overlap when Movie Clip plays unmuted
+    if (movieEl) {
+      movieEl.addEventListener('volumechange', () => {
+        if (!movieEl.muted && !movieEl.paused && bgmPlaying) {
+          setBgmState(false);
+        }
+      });
+      movieEl.addEventListener('play', () => {
+        if (!movieEl.muted && bgmPlaying) {
+          setBgmState(false);
+        }
+      });
+    }
+
+    function playClipWithSound(ev) {
+      if (ev) ev.stopPropagation();
+      if (!movieEl) return;
+      setBgmState(false);
+      movieEl.muted = false;
+      movieEl.volume = 0.92;
+      if (movieEl.paused || movieEl.currentTime > 29) movieEl.currentTime = 0;
+      movieEl.play();
+      const btn = document.getElementById('btn-unmute-clip');
+      btn.textContent = '🎶 Đang phát Clip + Nhạc Lãng Mạn 💕';
+      btn.style.background = 'var(--mint)';
+      spawnHearts(10);
+    }
+
+    /* --- SWEET TALK & STICKER GIGGLE --- */
+    function nextSweetTalk(ev) {
+      const qEl = document.getElementById('sweet-quote');
+      qEl.textContent = sweetQuotes[sweetIdx % sweetQuotes.length];
+      sweetIdx++;
+      if (ev) burstHeartsAt(ev.clientX || window.innerWidth / 2, ev.clientY || 220, 6);
+    }
+
+    function giggleSticker(el, ev) {
+      el.classList.remove('jelly-active');
+      void el.offsetWidth;
+      el.classList.add('jelly-active');
+      const x = (ev && ev.clientX) ? ev.clientX : (el.getBoundingClientRect().left + el.offsetWidth / 2);
+      const y = (ev && ev.clientY) ? ev.clientY : el.getBoundingClientRect().top;
+      burstHeartsAt(x, y, 7);
+
+      const toast = document.createElement('div');
+      toast.className = 'sticker-toast';
+      toast.textContent = stickerToasts[Math.floor(Math.random() * stickerToasts.length)];
+      toast.style.left = Math.min(window.innerWidth - 110, Math.max(110, x)) + 'px';
+      toast.style.top = Math.max(40, y - 12) + 'px';
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 1600);
+    }
+
+    /* --- PLAN SELECTION & PLEDGES --- */
+    function selectPlan(planKey, ev) {
+      currentPlan = planKey;
+      document.getElementById('card-q2').classList.toggle('selected', planKey === 'q2');
+      document.getElementById('card-promax').classList.toggle('selected', planKey === 'promax');
+
+      document.getElementById('ind-q2').textContent = planKey === 'q2'
+        ? '💖 Đang chọn: Thưởng lớn Shanling Q2 cho chồng ngoan'
+        : 'Chạm để chọn gói Shanling Q2';
+
+      document.getElementById('ind-promax').textContent = planKey === 'promax'
+        ? '🧸 Đang chọn: Gói Tiết Kiệm Hidizs AP80 Pro Max'
+        : 'Chạm để chọn gói Tiết Kiệm AP80 Pro Max';
+
+      document.getElementById('selected-summary').textContent =
+        plans[planKey].name + ' (' + plans[planKey].budget + ')';
+
+      document.getElementById('stage-gif').src = GIF_KISS;
+      document.getElementById('stage-msg').textContent = planKey === 'q2'
+        ? '🥰 Oaaa Vợ đang ngắm gói Shanling Q2 chân ái cho Dudu kìa!'
+        : '🧸 Gói AP80 Pro Max vừa xịn vừa tiết kiệm quỹ nhà cho Vợ yêu!';
+      if (ev && ev.clientX) burstHeartsAt(ev.clientX, ev.clientY, 6);
+    }
+
+    function updatePledges(ev) {
+      const items = document.querySelectorAll('#pledge-list .pledge-item');
+      let checkedCount = 0;
+      items.forEach(lbl => {
+        const cb = lbl.querySelector('input');
+        lbl.classList.toggle('checked', cb.checked);
+        if (cb.checked) checkedCount++;
+      });
+      const pct = Math.max(25, Math.round((checkedCount / items.length) * 100));
+      document.getElementById('meter-fill').style.width = pct + '%';
+      const labels = [
+        "25% (Ơ tích thêm đặc quyền cho Vợ đi ạ!)",
+        "50% Chồng Ngoan Tiêu Chuẩn",
+        "75% Chồng Ngoan Xuất Sắc",
+        "100% Tuyệt Đối Nghe Lời Nóc Nhà!"
+      ];
+      document.getElementById('meter-label').textContent = labels[Math.max(0, checkedCount - 1)];
+      if (ev && ev.target && ev.target.checked) spawnHearts(4);
+    }
+
+    function teaseDeny(ev) {
+      if (ev && ev.type === 'touchstart') ev.preventDefault();
+      const msg = denyPleas[denyCount % denyPleas.length];
+      denyCount++;
+      document.getElementById('stage-gif').src = GIF_CRY;
+      document.getElementById('stage-msg').textContent = msg;
+
+      const btnDeny = document.getElementById('btn-deny');
+      const btnApprove = document.getElementById('btn-approve');
+      const scaleApprove = Math.min(1.15, 1 + denyCount * 0.032);
+      btnApprove.style.transform = `scale(${scaleApprove})`;
+
+      const dx = (Math.random() - 0.5) * 120;
+      const dy = (Math.random() - 0.5) * 34;
+      btnDeny.style.transform = `translate(${dx}px, ${dy}px) scale(${Math.max(0.72, 1 - denyCount * 0.05)})`;
+    }
+
+    /* --- FLOATING HEARTS & TOUCH TRAIL --- */
+    function burstHeartsAt(x, y, count) {
+      const icons = ['💖', '💕', '🌸', '✨', '🥰', '🧸', '💗'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'floating-heart';
+        el.textContent = icons[Math.floor(Math.random() * icons.length)];
+        el.style.left = (x + (Math.random() - 0.5) * 90) + 'px';
+        el.style.top = (y + (Math.random() - 0.5) * 36) + 'px';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1550);
+      }
+    }
+
+    function spawnHearts(n) {
+      for (let i = 0; i < n; i++) {
+        setTimeout(() => {
+          burstHeartsAt(window.innerWidth * (0.18 + Math.random() * 0.64), window.innerHeight * (0.55 + Math.random() * 0.3), 1);
+        }, i * 75);
+      }
+    }
+
+    let lastTrailTs = 0;
+    window.addEventListener('pointermove', (e) => {
+      const now = performance.now();
+      if (now - lastTrailTs > 130) {
+        lastTrailTs = now;
+        burstHeartsAt(e.clientX, e.clientY, 1);
+      }
+    }, { passive: true });
+
+    /* --- SCROLL REVEAL OBSERVER --- */
+    const revObs = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) en.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal-card').forEach(el => revObs.observe(el));
+
+    /* --- 60FPS SAKURA PETALS AMBIENT CANVAS --- */
+    (function initSakura() {
+      const cvs = document.getElementById('sakura-canvas');
+      const ctx = cvs.getContext('2d');
+      let w = cvs.width = window.innerWidth;
+      let h = cvs.height = window.innerHeight;
+      window.addEventListener('resize', () => {
+        w = cvs.width = window.innerWidth;
+        h = cvs.height = window.innerHeight;
+      });
+      const count = w < 640 ? 18 : 30;
+      const petals = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 5 + Math.random() * 6,
+        vy: 0.55 + Math.random() * 0.85,
+        vx: -0.35 + Math.random() * 0.7,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.03,
+        color: Math.random() > 0.35 ? 'rgba(255, 182, 203, 0.62)' : 'rgba(255, 214, 180, 0.58)'
+      }));
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of petals) {
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(p.y * 0.015) * 0.4;
+          p.rot += p.vrot;
+          if (p.y > h + 16) { p.y = -14; p.x = Math.random() * w; }
+          if (p.x > w + 16) p.x = -12;
+          if (p.x < -16) p.x = w + 12;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.moveTo(0, -p.r);
+          ctx.bezierCurveTo(p.r, -p.r * 0.6, p.r * 0.9, p.r * 0.8, 0, p.r);
+          ctx.bezierCurveTo(-p.r * 0.9, p.r * 0.8, -p.r, -p.r * 0.6, 0, -p.r);
+          ctx.fill();
+          ctx.restore();
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+
+    /* --- 60FPS CONFETTI FIREWORKS CANNON --- */
+    const confCvs = document.getElementById('confetti-canvas');
+    const confCtx = confCvs.getContext('2d');
+    let confParticles = [];
+    let confRunning = false;
+
+    function resizeConf() {
+      confCvs.width = window.innerWidth;
+      confCvs.height = window.innerHeight;
+    }
+    resizeConf();
+    window.addEventListener('resize', resizeConf);
+
+    function fireConfetti(n) {
+      const palette = ['#EC4872', '#FFB3C6', '#F59E0B', '#168A5E', '#A7F3D0', '#F472B6'];
+      for (let i = 0; i < n; i++) {
+        const fromLeft = i % 2 === 0;
+        confParticles.push({
+          x: fromLeft ? confCvs.width * 0.15 : confCvs.width * 0.85,
+          y: confCvs.height * 0.65,
+          vx: (fromLeft ? 1 : -1) * (3 + Math.random() * 8) + (Math.random() - 0.5) * 3,
+          vy: -(9 + Math.random() * 10),
+          w: 7 + Math.random() * 6,
+          h: 5 + Math.random() * 5,
+          rot: Math.random() * 6.28,
+          vrot: (Math.random() - 0.5) * 0.25,
+          col: palette[i % palette.length],
+          life: 1.0
+        });
+      }
+      if (!confRunning) {
+        confRunning = true;
+        requestAnimationFrame(stepConfetti);
+      }
+    }
+
+    function stepConfetti() {
+      confCtx.clearRect(0, 0, confCvs.width, confCvs.height);
+      confParticles = confParticles.filter(p => p.life > 0.02 && p.y < confCvs.height + 30);
+      for (const p of confParticles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.28;
+        p.vx *= 0.99;
+        p.rot += p.vrot;
+        p.life -= 0.006;
+        confCtx.save();
+        confCtx.translate(p.x, p.y);
+        confCtx.rotate(p.rot);
+        confCtx.globalAlpha = Math.max(0, p.life);
+        confCtx.fillStyle = p.col;
+        confCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        confCtx.restore();
+      }
+      if (confParticles.length > 0) {
+        requestAnimationFrame(stepConfetti);
+      } else {
+        confRunning = false;
+      }
+    }
+
+    /* --- APPROVAL CERTIFICATE & ZALO COPY --- */
+    function getApprovalText() {
+      const p = plans[currentPlan];
+      const checked = Array.from(document.querySelectorAll('#pledge-list input:checked')).map(i => '• ' + i.value);
+      const extra = document.getElementById('wife-extra').value.trim();
+      if (extra) checked.push('• Điều khoản Nóc Nhà bổ sung: ' + extra);
+      const now = new Date().toLocaleString('vi-VN');
+      return [
+        "💮 LỆNH PHÊ DUYỆT CẤP VỐN CỦA BỘ TRƯỞNG BUBU 💮",
+        "⏰ Thời gian duyệt: " + now,
+        "🎧 Thiết bị được duyệt: " + p.short + " (" + p.budget + ")",
+        "📝 Nghĩa vụ Gấu Dudu phải thực thi:",
+        ...(checked.length ? checked : ["• Ngoan ngoãn nghe lời Vợ yêu 100%"])
+      ].join("\n");
+    }
+
+    function approvePetition() {
+      fireConfetti(140);
+      spawnHearts(18);
+      document.getElementById('stage-gif').src = GIF_HUG;
+      document.getElementById('stage-msg').textContent = '🥰 HOAN HÔ!! BỘ TRƯỞNG BUBU ĐÃ PHÊ DUYỆT CẤP VỐN!! 💖';
+
+      const p = plans[currentPlan];
+      const checked = Array.from(document.querySelectorAll('#pledge-list input:checked')).map(i => `<li>✅ ${i.value}</li>`);
+      const extra = document.getElementById('wife-extra').value.trim();
+      if (extra) checked.push(`<li>👑 <strong>Điều khoản Vợ ghi thêm:</strong> ${extra}</li>`);
+
+      document.getElementById('cert-details').innerHTML = `
+        <div style="margin-bottom:8px;"><strong>🎧 Máy được duyệt:</strong> <span style="color:var(--rose-dark); font-weight:800;">${p.short}</span> (${p.budget})</div>
+        <div style="margin-bottom:4px;"><strong>🤝 Cam kết Dudu đã ký nhận:</strong></div>
+        <ul style="list-style:none; padding-left:4px; display:flex; flex-direction:column; gap:4px;">
+          ${checked.join('') || '<li>✅ Ngoan ngoãn yêu chiều Vợ 100%</li>'}
+        </ul>
+      `;
+      document.getElementById('cert-modal').classList.add('open');
+    }
+
+    function copyZaloMessage() {
+      const txt = getApprovalText();
+      navigator.clipboard.writeText(txt).then(() => {
+        const b = document.getElementById('btn-copy');
+        b.textContent = "✅ Đã sao chép! Dán gửi Zalo cho Chồng yêu ngay thôi 💕";
+        fireConfetti(60);
+        setTimeout(() => {
+          b.textContent = "📋 Sao chép Lệnh Phê Duyệt gửi Zalo cho Chồng";
+        }, 3400);
+      });
+    }
+
+    function closeModal() {
+      document.getElementById('cert-modal').classList.remove('open');
+    }
+  </script>
+</body>
+</html>
