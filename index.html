@@ -9,7 +9,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="💌 Tâm Thư Năn Nỉ Vợ Yêu Cấp Vốn • Gấu Dudu Kính Trình 🥺💕" />
   <meta property="og:description" content="Bubu Xinh Đẹp ơi mở phong bì xem tâm thư và clip phim ngắn Dudu tự làm riêng tặng Vợ nhé ạ!" />
-  <meta property="og:image" content="/assets/og_banner.jpg" />
+  <meta property="og:image" content="https://xin-vo-yeu-bubu-dudu.vercel.app/assets/og_banner.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
@@ -174,15 +174,15 @@
     }
     .jelly-active { animation: jellyBounce 0.52s ease !important; }
 
-    /* Scroll Reveal Cards */
+    /* Scroll Reveal Cards (progressive enhancement: visible by default if JS delayed) */
     .reveal-card {
-      opacity: 0;
-      transform: translateY(24px) scale(0.985);
-      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1.22, 0.36, 1);
-    }
-    .reveal-card.visible {
       opacity: 1;
       transform: translateY(0) scale(1);
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1.22, 0.36, 1);
+    }
+    .js-ready .reveal-card:not(.visible) {
+      opacity: 0;
+      transform: translateY(22px) scale(0.985);
     }
 
     /* Official Cute Petition Sheet */
@@ -885,15 +885,15 @@
   <audio id="bgm-audio" src="./assets/bgm.mp3" loop preload="auto"></audio>
 
   <!-- 1. WAX-SEALED LOVE ENVELOPE INTRO GATE -->
-  <div class="envelope-overlay" id="envelope-gate">
-    <div class="envelope-box">
+  <div class="envelope-overlay" id="envelope-gate" onclick="openLoveEnvelope(event)">
+    <div class="envelope-box" id="envelope-box" style="cursor: pointer;">
       <div class="envelope-flap-badge">💌 THƯ MẬT NIÊM PHONG SÁP HỒNG • RIÊNG TẶNG VỢ YÊU</div>
       <img src="./assets/propose.gif" alt="Gấu Dudu tặng hoa hồng cho Nữ hoàng Bubu" />
       <h2 class="envelope-title">Kính gửi Nóc Nhà Xinh Đẹp Nhất Thế Gian! 👑💕</h2>
       <p class="envelope-sub">
         Chồng ngoan <strong>Gấu Dudu</strong> có một tờ trình nhỏ xíu kèm nhạc & phim hoạt hình tự làm muốn thưa với Bộ Trưởng Bubu ạ...
       </p>
-      <button class="wax-seal-btn" onclick="openLoveEnvelope()">
+      <button type="button" class="wax-seal-btn" id="btn-open-envelope" onclick="openLoveEnvelope(event)">
         💖 Chạm Mở Phong Bì & Bật Nhạc Ngay!
       </button>
     </div>
@@ -1193,7 +1193,7 @@
   </div>
 
   <!-- CELEBRATION APPROVAL CERTIFICATE MODAL -->
-  <div class="modal-backdrop" id="cert-modal">
+  <div class="modal-backdrop" id="cert-modal" onclick="if(event.target===this)closeModal()">
     <div class="cert-card">
       <div class="cert-stamp">💮 BỘ TRƯỞNG BUBU ĐÃ ĐÓNG DẤU PHÊ DUYỆT</div>
       <div>
@@ -1216,6 +1216,8 @@
   </div>
 
   <script>
+    document.documentElement.classList.add('js-ready');
+
     const GIF_BEG = "./assets/beg.gif";
     const GIF_CRY = "./assets/cry.gif";
     const GIF_HUG = "./assets/hug.gif";
@@ -1225,6 +1227,7 @@
     let denyCount = 0;
     let sweetIdx = 0;
     let bgmPlaying = false;
+    let envelopeOpened = false;
 
     const plans = {
       q2: {
@@ -1233,7 +1236,7 @@
         short: "Shanling Q2 (Gói Chân Ái Dùng Bền 5–7 Năm)"
       },
       promax: {
-        name: "Phương Án B — Hidizs AP80 Pro Max (Dual DAC + Màn 2.95")",
+        name: "Phương Án B — Hidizs AP80 Pro Max (Dual DAC + Màn 2.95 inch)",
         budget: "~4,5 – 5,8 triệu VNĐ",
         short: "Hidizs AP80 Pro Max (Gói Ngoan Ngoãn Tiết Kiệm)"
       }
@@ -1295,11 +1298,30 @@
       setBgmState(!bgmPlaying);
     }
 
-    function openLoveEnvelope() {
-      document.getElementById('envelope-gate').classList.add('opened');
+    function openLoveEnvelope(ev) {
+      if (ev) ev.stopPropagation();
+      if (envelopeOpened) return;
+      envelopeOpened = true;
+      const gate = document.getElementById('envelope-gate');
+      if (gate) {
+        gate.classList.add('opened');
+        setTimeout(() => { gate.style.display = 'none'; }, 580);
+      }
       setBgmState(true);
       burstHeartsAt(window.innerWidth / 2, window.innerHeight / 2, 16);
       fireConfetti(70);
+    }
+
+    function syncClipBtnState() {
+      const btn = document.getElementById('btn-unmute-clip');
+      if (!btn || !movieEl) return;
+      if (!movieEl.paused && !movieEl.muted) {
+        btn.textContent = '🎶 Đang phát Clip + Nhạc Lãng Mạn 💕';
+        btn.style.background = 'var(--mint)';
+      } else {
+        btn.textContent = '🔊 Bấm Phát Clip Có Nhạc Lãng Mạn!';
+        btn.style.background = 'var(--rose)';
+      }
     }
 
     // Prevent double-audio overlap when Movie Clip plays unmuted
@@ -1308,12 +1330,15 @@
         if (!movieEl.muted && !movieEl.paused && bgmPlaying) {
           setBgmState(false);
         }
+        syncClipBtnState();
       });
       movieEl.addEventListener('play', () => {
         if (!movieEl.muted && bgmPlaying) {
           setBgmState(false);
         }
+        syncClipBtnState();
       });
+      movieEl.addEventListener('pause', syncClipBtnState);
     }
 
     function playClipWithSound(ev) {
@@ -1323,10 +1348,11 @@
       movieEl.muted = false;
       movieEl.volume = 0.92;
       if (movieEl.paused || movieEl.currentTime > 29) movieEl.currentTime = 0;
-      movieEl.play();
-      const btn = document.getElementById('btn-unmute-clip');
-      btn.textContent = '🎶 Đang phát Clip + Nhạc Lãng Mạn 💕';
-      btn.style.background = 'var(--mint)';
+      const playPromise = movieEl.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {});
+      }
+      syncClipBtnState();
       spawnHearts(10);
     }
 
@@ -1411,8 +1437,9 @@
       const scaleApprove = Math.min(1.15, 1 + denyCount * 0.032);
       btnApprove.style.transform = `scale(${scaleApprove})`;
 
-      const dx = (Math.random() - 0.5) * 120;
-      const dy = (Math.random() - 0.5) * 34;
+      const maxShift = Math.min(90, Math.max(40, (window.innerWidth - 220) * 0.45));
+      const dx = (Math.random() - 0.5) * maxShift * 2;
+      const dy = (Math.random() - 0.5) * 32;
       btnDeny.style.transform = `translate(${dx}px, ${dy}px) scale(${Math.max(0.72, 1 - denyCount * 0.05)})`;
     }
 
@@ -1447,13 +1474,20 @@
       }
     }, { passive: true });
 
-    /* --- SCROLL REVEAL OBSERVER --- */
-    const revObs = new IntersectionObserver((entries) => {
-      entries.forEach(en => {
-        if (en.isIntersecting) en.target.classList.add('visible');
-      });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.reveal-card').forEach(el => revObs.observe(el));
+    /* --- SCROLL REVEAL OBSERVER (with safe fallback) --- */
+    if ('IntersectionObserver' in window) {
+      const revObs = new IntersectionObserver((entries) => {
+        entries.forEach(en => {
+          if (en.isIntersecting) {
+            en.target.classList.add('visible');
+            revObs.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal-card').forEach(el => revObs.observe(el));
+    } else {
+      document.querySelectorAll('.reveal-card').forEach(el => el.classList.add('visible'));
+    }
 
     /* --- 60FPS SAKURA PETALS AMBIENT CANVAS --- */
     (function initSakura() {
@@ -1578,6 +1612,12 @@
       ].join("\n");
     }
 
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
     function approvePetition() {
       fireConfetti(140);
       spawnHearts(18);
@@ -1585,12 +1625,12 @@
       document.getElementById('stage-msg').textContent = '🥰 HOAN HÔ!! BỘ TRƯỞNG BUBU ĐÃ PHÊ DUYỆT CẤP VỐN!! 💖';
 
       const p = plans[currentPlan];
-      const checked = Array.from(document.querySelectorAll('#pledge-list input:checked')).map(i => `<li>✅ ${i.value}</li>`);
+      const checked = Array.from(document.querySelectorAll('#pledge-list input:checked')).map(i => `<li>✅ ${escapeHtml(i.value)}</li>`);
       const extra = document.getElementById('wife-extra').value.trim();
-      if (extra) checked.push(`<li>👑 <strong>Điều khoản Vợ ghi thêm:</strong> ${extra}</li>`);
+      if (extra) checked.push(`<li>👑 <strong>Điều khoản Vợ ghi thêm:</strong> ${escapeHtml(extra)}</li>`);
 
       document.getElementById('cert-details').innerHTML = `
-        <div style="margin-bottom:8px;"><strong>🎧 Máy được duyệt:</strong> <span style="color:var(--rose-dark); font-weight:800;">${p.short}</span> (${p.budget})</div>
+        <div style="margin-bottom:8px;"><strong>🎧 Máy được duyệt:</strong> <span style="color:var(--rose-dark); font-weight:800;">${escapeHtml(p.short)}</span> (${escapeHtml(p.budget)})</div>
         <div style="margin-bottom:4px;"><strong>🤝 Cam kết Dudu đã ký nhận:</strong></div>
         <ul style="list-style:none; padding-left:4px; display:flex; flex-direction:column; gap:4px;">
           ${checked.join('') || '<li>✅ Ngoan ngoãn yêu chiều Vợ 100%</li>'}
@@ -1599,16 +1639,36 @@
       document.getElementById('cert-modal').classList.add('open');
     }
 
+    function markCopiedUI() {
+      const b = document.getElementById('btn-copy');
+      b.textContent = "✅ Đã sao chép! Dán gửi Zalo cho Chồng yêu ngay thôi 💕";
+      fireConfetti(60);
+      setTimeout(() => {
+        b.textContent = "📋 Sao chép Lệnh Phê Duyệt gửi Zalo cho Chồng";
+      }, 3400);
+    }
+
+    function fallbackCopyText(txt) {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, txt.length);
+      try { document.execCommand('copy'); } catch (e) {}
+      ta.remove();
+      markCopiedUI();
+    }
+
     function copyZaloMessage() {
       const txt = getApprovalText();
-      navigator.clipboard.writeText(txt).then(() => {
-        const b = document.getElementById('btn-copy');
-        b.textContent = "✅ Đã sao chép! Dán gửi Zalo cho Chồng yêu ngay thôi 💕";
-        fireConfetti(60);
-        setTimeout(() => {
-          b.textContent = "📋 Sao chép Lệnh Phê Duyệt gửi Zalo cho Chồng";
-        }, 3400);
-      });
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(markCopiedUI).catch(() => fallbackCopyText(txt));
+      } else {
+        fallbackCopyText(txt);
+      }
     }
 
     function closeModal() {
