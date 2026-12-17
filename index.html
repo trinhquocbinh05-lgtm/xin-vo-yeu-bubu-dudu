@@ -96,7 +96,8 @@
       text-align: center;
       box-shadow: 0 14px 0 #E7B8C6, 0 24px 48px rgba(92,58,46,0.14);
       position: relative;
-      animation: floatBob 3.2s ease-in-out infinite;
+      cursor: pointer;
+      touch-action: manipulation;
     }
     .envelope-flap-badge {
       display: inline-flex;
@@ -118,6 +119,7 @@
       margin: 4px auto 10px;
       display: block;
       filter: drop-shadow(0 8px 14px rgba(236,72,114,0.16));
+      animation: floatBob 3s ease-in-out infinite;
     }
     .envelope-title {
       font-family: 'Nunito', sans-serif;
@@ -143,9 +145,10 @@
       padding: 14px 28px;
       width: 100%;
       cursor: pointer;
+      touch-action: manipulation;
       box-shadow: 0 6px 0 var(--border-dark), 0 0 0 6px rgba(236,72,114,0.18);
       animation: pulseSeal 1.8s ease-in-out infinite;
-      transition: transform 0.15s ease;
+      transition: transform 0.12s ease;
     }
     .wax-seal-btn:active {
       transform: translateY(3px);
@@ -1299,18 +1302,27 @@
     }
 
     function openLoveEnvelope(ev) {
-      if (ev) ev.stopPropagation();
+      if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
       if (envelopeOpened) return;
       envelopeOpened = true;
       const gate = document.getElementById('envelope-gate');
       if (gate) {
         gate.classList.add('opened');
-        setTimeout(() => { gate.style.display = 'none'; }, 580);
+        setTimeout(() => { gate.style.display = 'none'; }, 560);
       }
       setBgmState(true);
       burstHeartsAt(window.innerWidth / 2, window.innerHeight / 2, 16);
       fireConfetti(70);
     }
+
+    // Bind instant touch/pointer/click handlers on envelope button & card for 0ms mobile response
+    ['btn-open-envelope', 'envelope-box', 'envelope-gate'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('click', openLoveEnvelope);
+        el.addEventListener('touchend', openLoveEnvelope, { passive: true });
+      }
+    });
 
     function syncClipBtnState() {
       const btn = document.getElementById('btn-unmute-clip');
